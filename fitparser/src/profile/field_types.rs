@@ -1,9 +1,9 @@
 #![allow(missing_docs)]
 #![allow(dead_code)]
 #![allow(clippy::unreadable_literal)]
-#![doc = "Auto generated profile field types from FIT SDK Release: 21.171.00"]
+#![doc = "Auto generated profile field types from FIT SDK Release: 21.218.00"]
 #![doc = "Not all of these may be used by the defined set of FIT messages"]
-use serde::{ser::Serializer, Serialize};
+use serde::{Serialize, ser::Serializer};
 use std::{convert, fmt};
 #[doc = r" Describe all possible data types of a field"]
 #[doc = r""]
@@ -218,12 +218,30 @@ pub enum FieldDataType {
     SplitType,
     ClimbProEvent,
     GasConsumptionRateType,
+    ClimbGradingScale,
+    YdsGradingScale,
+    UiaaGradingScale,
+    FrenchGradingScale,
+    BritishAdjectivalGradingScale,
+    BritishTechnicalGradingScale,
+    EwbankGradingScale,
+    BrazilianGradingScale,
+    SaxonGradingScale,
+    VerminGradingScale,
+    FontGradingScale,
+    DankyuGradingScale,
+    SplitStatus,
     TapSensitivity,
     RadarThreatLevelType,
+    SleepDisruptionSeverity,
+    NapPeriodFeedback,
+    NapSource,
     MaxMetSpeedSource,
     MaxMetHeartRateSource,
     HrvStatus,
     NoFlyTimeMode,
+    DiveSectionType,
+    ApneaDiscipline,
 }
 impl FieldDataType {
     #[allow(clippy::match_like_matches_macro)]
@@ -416,12 +434,30 @@ impl FieldDataType {
             FieldDataType::SplitType => true,
             FieldDataType::ClimbProEvent => true,
             FieldDataType::GasConsumptionRateType => true,
+            FieldDataType::ClimbGradingScale => true,
+            FieldDataType::YdsGradingScale => true,
+            FieldDataType::UiaaGradingScale => true,
+            FieldDataType::FrenchGradingScale => true,
+            FieldDataType::BritishAdjectivalGradingScale => true,
+            FieldDataType::BritishTechnicalGradingScale => true,
+            FieldDataType::EwbankGradingScale => true,
+            FieldDataType::BrazilianGradingScale => true,
+            FieldDataType::SaxonGradingScale => true,
+            FieldDataType::VerminGradingScale => true,
+            FieldDataType::FontGradingScale => true,
+            FieldDataType::DankyuGradingScale => true,
+            FieldDataType::SplitStatus => true,
             FieldDataType::TapSensitivity => true,
             FieldDataType::RadarThreatLevelType => true,
+            FieldDataType::SleepDisruptionSeverity => true,
+            FieldDataType::NapPeriodFeedback => true,
+            FieldDataType::NapSource => true,
             FieldDataType::MaxMetSpeedSource => true,
             FieldDataType::MaxMetHeartRateSource => true,
             FieldDataType::HrvStatus => true,
             FieldDataType::NoFlyTimeMode => true,
+            FieldDataType::DiveSectionType => true,
+            FieldDataType::ApneaDiscipline => true,
             _ => false,
         }
     }
@@ -662,12 +698,36 @@ impl FieldDataType {
             FieldDataType::GasConsumptionRateType => {
                 GasConsumptionRateType::is_named_variant(value)
             }
+            FieldDataType::ClimbGradingScale => ClimbGradingScale::is_named_variant(value),
+            FieldDataType::YdsGradingScale => YdsGradingScale::is_named_variant(value),
+            FieldDataType::UiaaGradingScale => UiaaGradingScale::is_named_variant(value),
+            FieldDataType::FrenchGradingScale => FrenchGradingScale::is_named_variant(value),
+            FieldDataType::BritishAdjectivalGradingScale => {
+                BritishAdjectivalGradingScale::is_named_variant(value)
+            }
+            FieldDataType::BritishTechnicalGradingScale => {
+                BritishTechnicalGradingScale::is_named_variant(value)
+            }
+            FieldDataType::EwbankGradingScale => EwbankGradingScale::is_named_variant(value),
+            FieldDataType::BrazilianGradingScale => BrazilianGradingScale::is_named_variant(value),
+            FieldDataType::SaxonGradingScale => SaxonGradingScale::is_named_variant(value),
+            FieldDataType::VerminGradingScale => VerminGradingScale::is_named_variant(value),
+            FieldDataType::FontGradingScale => FontGradingScale::is_named_variant(value),
+            FieldDataType::DankyuGradingScale => DankyuGradingScale::is_named_variant(value),
+            FieldDataType::SplitStatus => SplitStatus::is_named_variant(value),
             FieldDataType::TapSensitivity => TapSensitivity::is_named_variant(value),
             FieldDataType::RadarThreatLevelType => RadarThreatLevelType::is_named_variant(value),
+            FieldDataType::SleepDisruptionSeverity => {
+                SleepDisruptionSeverity::is_named_variant(value)
+            }
+            FieldDataType::NapPeriodFeedback => NapPeriodFeedback::is_named_variant(value),
+            FieldDataType::NapSource => NapSource::is_named_variant(value),
             FieldDataType::MaxMetSpeedSource => MaxMetSpeedSource::is_named_variant(value),
             FieldDataType::MaxMetHeartRateSource => MaxMetHeartRateSource::is_named_variant(value),
             FieldDataType::HrvStatus => HrvStatus::is_named_variant(value),
             FieldDataType::NoFlyTimeMode => NoFlyTimeMode::is_named_variant(value),
+            FieldDataType::DiveSectionType => DiveSectionType::is_named_variant(value),
+            FieldDataType::ApneaDiscipline => ApneaDiscipline::is_named_variant(value),
             _ => false,
         }
     }
@@ -885,12 +945,34 @@ pub fn get_field_variant_as_string(field_type: FieldDataType, value: i64) -> Str
         FieldDataType::SplitType => SplitType::from(value).to_string(),
         FieldDataType::ClimbProEvent => ClimbProEvent::from(value).to_string(),
         FieldDataType::GasConsumptionRateType => GasConsumptionRateType::from(value).to_string(),
+        FieldDataType::ClimbGradingScale => ClimbGradingScale::from(value).to_string(),
+        FieldDataType::YdsGradingScale => YdsGradingScale::from(value).to_string(),
+        FieldDataType::UiaaGradingScale => UiaaGradingScale::from(value).to_string(),
+        FieldDataType::FrenchGradingScale => FrenchGradingScale::from(value).to_string(),
+        FieldDataType::BritishAdjectivalGradingScale => {
+            BritishAdjectivalGradingScale::from(value).to_string()
+        }
+        FieldDataType::BritishTechnicalGradingScale => {
+            BritishTechnicalGradingScale::from(value).to_string()
+        }
+        FieldDataType::EwbankGradingScale => EwbankGradingScale::from(value).to_string(),
+        FieldDataType::BrazilianGradingScale => BrazilianGradingScale::from(value).to_string(),
+        FieldDataType::SaxonGradingScale => SaxonGradingScale::from(value).to_string(),
+        FieldDataType::VerminGradingScale => VerminGradingScale::from(value).to_string(),
+        FieldDataType::FontGradingScale => FontGradingScale::from(value).to_string(),
+        FieldDataType::DankyuGradingScale => DankyuGradingScale::from(value).to_string(),
+        FieldDataType::SplitStatus => SplitStatus::from(value).to_string(),
         FieldDataType::TapSensitivity => TapSensitivity::from(value).to_string(),
         FieldDataType::RadarThreatLevelType => RadarThreatLevelType::from(value).to_string(),
+        FieldDataType::SleepDisruptionSeverity => SleepDisruptionSeverity::from(value).to_string(),
+        FieldDataType::NapPeriodFeedback => NapPeriodFeedback::from(value).to_string(),
+        FieldDataType::NapSource => NapSource::from(value).to_string(),
         FieldDataType::MaxMetSpeedSource => MaxMetSpeedSource::from(value).to_string(),
         FieldDataType::MaxMetHeartRateSource => MaxMetHeartRateSource::from(value).to_string(),
         FieldDataType::HrvStatus => HrvStatus::from(value).to_string(),
         FieldDataType::NoFlyTimeMode => NoFlyTimeMode::from(value).to_string(),
+        FieldDataType::DiveSectionType => DiveSectionType::from(value).to_string(),
+        FieldDataType::ApneaDiscipline => ApneaDiscipline::from(value).to_string(),
         _ => format!("Undefined{}", value),
     }
 }
@@ -1129,6 +1211,7 @@ pub enum MesgNum {
     AntChannelId,
     Length,
     MonitoringInfo,
+    Battery,
     Pad,
     SlaveDevice,
     Connectivity,
@@ -1209,6 +1292,9 @@ pub enum MesgNum {
     SkinTempOvernight,
     #[doc = "Message number for the HSA wrist temperature data message"]
     HsaWristTemperatureData,
+    NapEvent,
+    SleepDisruptionSeverityPeriod,
+    SleepDisruptionOvernightSeverity,
     #[doc = "0xFF00 - 0xFFFE reserved for manufacturer specific messages"]
     MfgRangeMin,
     #[doc = "0xFF00 - 0xFFFE reserved for manufacturer specific messages"]
@@ -1260,6 +1346,7 @@ impl MesgNum {
                 | 82i64
                 | 101i64
                 | 103i64
+                | 104i64
                 | 105i64
                 | 106i64
                 | 127i64
@@ -1339,6 +1426,9 @@ impl MesgNum {
                 | 393i64
                 | 398i64
                 | 409i64
+                | 412i64
+                | 470i64
+                | 471i64
                 | 65280i64
                 | 65534i64
         )
@@ -1387,6 +1477,7 @@ impl MesgNum {
             MesgNum::AntChannelId => 82,
             MesgNum::Length => 101,
             MesgNum::MonitoringInfo => 103,
+            MesgNum::Battery => 104,
             MesgNum::Pad => 105,
             MesgNum::SlaveDevice => 106,
             MesgNum::Connectivity => 127,
@@ -1466,6 +1557,9 @@ impl MesgNum {
             MesgNum::DiveApneaAlarm => 393,
             MesgNum::SkinTempOvernight => 398,
             MesgNum::HsaWristTemperatureData => 409,
+            MesgNum::NapEvent => 412,
+            MesgNum::SleepDisruptionSeverityPeriod => 470,
+            MesgNum::SleepDisruptionOvernightSeverity => 471,
             MesgNum::MfgRangeMin => 65280,
             MesgNum::MfgRangeMax => 65534,
             MesgNum::Value(value) => value,
@@ -1520,6 +1614,7 @@ impl fmt::Display for MesgNum {
             MesgNum::AntChannelId => write!(f, "ant_channel_id"),
             MesgNum::Length => write!(f, "length"),
             MesgNum::MonitoringInfo => write!(f, "monitoring_info"),
+            MesgNum::Battery => write!(f, "battery"),
             MesgNum::Pad => write!(f, "pad"),
             MesgNum::SlaveDevice => write!(f, "slave_device"),
             MesgNum::Connectivity => write!(f, "connectivity"),
@@ -1599,6 +1694,11 @@ impl fmt::Display for MesgNum {
             MesgNum::DiveApneaAlarm => write!(f, "dive_apnea_alarm"),
             MesgNum::SkinTempOvernight => write!(f, "skin_temp_overnight"),
             MesgNum::HsaWristTemperatureData => write!(f, "hsa_wrist_temperature_data"),
+            MesgNum::NapEvent => write!(f, "nap_event"),
+            MesgNum::SleepDisruptionSeverityPeriod => write!(f, "sleep_disruption_severity_period"),
+            MesgNum::SleepDisruptionOvernightSeverity => {
+                write!(f, "sleep_disruption_overnight_severity")
+            }
             MesgNum::MfgRangeMin => write!(f, "mfg_range_min"),
             MesgNum::MfgRangeMax => write!(f, "mfg_range_max"),
             MesgNum::Value(value) => write!(f, "{}", value),
@@ -1650,6 +1750,7 @@ impl convert::From<u16> for MesgNum {
             82 => MesgNum::AntChannelId,
             101 => MesgNum::Length,
             103 => MesgNum::MonitoringInfo,
+            104 => MesgNum::Battery,
             105 => MesgNum::Pad,
             106 => MesgNum::SlaveDevice,
             127 => MesgNum::Connectivity,
@@ -1729,6 +1830,9 @@ impl convert::From<u16> for MesgNum {
             393 => MesgNum::DiveApneaAlarm,
             398 => MesgNum::SkinTempOvernight,
             409 => MesgNum::HsaWristTemperatureData,
+            412 => MesgNum::NapEvent,
+            470 => MesgNum::SleepDisruptionSeverityPeriod,
+            471 => MesgNum::SleepDisruptionOvernightSeverity,
             65280 => MesgNum::MfgRangeMin,
             65534 => MesgNum::MfgRangeMax,
             _ => MesgNum::Value(value),
@@ -1785,6 +1889,7 @@ impl convert::From<&str> for MesgNum {
             "ant_channel_id" => MesgNum::AntChannelId,
             "length" => MesgNum::Length,
             "monitoring_info" => MesgNum::MonitoringInfo,
+            "battery" => MesgNum::Battery,
             "pad" => MesgNum::Pad,
             "slave_device" => MesgNum::SlaveDevice,
             "connectivity" => MesgNum::Connectivity,
@@ -1864,6 +1969,9 @@ impl convert::From<&str> for MesgNum {
             "dive_apnea_alarm" => MesgNum::DiveApneaAlarm,
             "skin_temp_overnight" => MesgNum::SkinTempOvernight,
             "hsa_wrist_temperature_data" => MesgNum::HsaWristTemperatureData,
+            "nap_event" => MesgNum::NapEvent,
+            "sleep_disruption_severity_period" => MesgNum::SleepDisruptionSeverityPeriod,
+            "sleep_disruption_overnight_severity" => MesgNum::SleepDisruptionOvernightSeverity,
             "mfg_range_min" => MesgNum::MfgRangeMin,
             "mfg_range_max" => MesgNum::MfgRangeMax,
             &_ => MesgNum::Value(0),
@@ -4460,12 +4568,20 @@ pub enum Sport {
     FloorClimbing,
     Baseball,
     Diving,
+    #[doc = "Sport Shooting bits, set here for sport_bits alignment"]
+    Shooting,
+    WinterSport,
+    #[doc = "Sailing position, operating manual winches to power boat controls"]
+    Grinding,
     Hiit,
+    VideoGaming,
     Racket,
     WheelchairPushWalk,
     WheelchairPushRun,
     Meditation,
+    ParaSport,
     DiscGolf,
+    TeamSport,
     Cricket,
     Rugby,
     Hockey,
@@ -4473,10 +4589,17 @@ pub enum Sport {
     Volleyball,
     WaterTubing,
     Wakesurfing,
+    WaterSport,
+    Archery,
     MixedMartialArts,
+    MotorSports,
     Snorkeling,
     Dance,
     JumpRope,
+    PoolApnea,
+    Mobility,
+    Geocaching,
+    Canoeing,
     #[doc = "All is for goals only to include all sports."]
     All,
     UnknownVariant(u8),
@@ -4535,12 +4658,18 @@ impl Sport {
                 | 48i64
                 | 49i64
                 | 53i64
+                | 56i64
+                | 58i64
+                | 59i64
                 | 62i64
+                | 63i64
                 | 64i64
                 | 65i64
                 | 66i64
                 | 67i64
+                | 68i64
                 | 69i64
+                | 70i64
                 | 71i64
                 | 72i64
                 | 73i64
@@ -4548,10 +4677,17 @@ impl Sport {
                 | 75i64
                 | 76i64
                 | 77i64
+                | 78i64
+                | 79i64
                 | 80i64
+                | 81i64
                 | 82i64
                 | 83i64
                 | 84i64
+                | 85i64
+                | 86i64
+                | 87i64
+                | 88i64
                 | 254i64
         )
     }
@@ -4608,12 +4744,18 @@ impl Sport {
             Sport::FloorClimbing => 48,
             Sport::Baseball => 49,
             Sport::Diving => 53,
+            Sport::Shooting => 56,
+            Sport::WinterSport => 58,
+            Sport::Grinding => 59,
             Sport::Hiit => 62,
+            Sport::VideoGaming => 63,
             Sport::Racket => 64,
             Sport::WheelchairPushWalk => 65,
             Sport::WheelchairPushRun => 66,
             Sport::Meditation => 67,
+            Sport::ParaSport => 68,
             Sport::DiscGolf => 69,
+            Sport::TeamSport => 70,
             Sport::Cricket => 71,
             Sport::Rugby => 72,
             Sport::Hockey => 73,
@@ -4621,10 +4763,17 @@ impl Sport {
             Sport::Volleyball => 75,
             Sport::WaterTubing => 76,
             Sport::Wakesurfing => 77,
+            Sport::WaterSport => 78,
+            Sport::Archery => 79,
             Sport::MixedMartialArts => 80,
+            Sport::MotorSports => 81,
             Sport::Snorkeling => 82,
             Sport::Dance => 83,
             Sport::JumpRope => 84,
+            Sport::PoolApnea => 85,
+            Sport::Mobility => 86,
+            Sport::Geocaching => 87,
+            Sport::Canoeing => 88,
             Sport::All => 254,
             Sport::UnknownVariant(value) => value,
         }
@@ -4687,12 +4836,18 @@ impl fmt::Display for Sport {
             Sport::FloorClimbing => write!(f, "floor_climbing"),
             Sport::Baseball => write!(f, "baseball"),
             Sport::Diving => write!(f, "diving"),
+            Sport::Shooting => write!(f, "shooting"),
+            Sport::WinterSport => write!(f, "winter_sport"),
+            Sport::Grinding => write!(f, "grinding"),
             Sport::Hiit => write!(f, "hiit"),
+            Sport::VideoGaming => write!(f, "video_gaming"),
             Sport::Racket => write!(f, "racket"),
             Sport::WheelchairPushWalk => write!(f, "wheelchair_push_walk"),
             Sport::WheelchairPushRun => write!(f, "wheelchair_push_run"),
             Sport::Meditation => write!(f, "meditation"),
+            Sport::ParaSport => write!(f, "para_sport"),
             Sport::DiscGolf => write!(f, "disc_golf"),
+            Sport::TeamSport => write!(f, "team_sport"),
             Sport::Cricket => write!(f, "cricket"),
             Sport::Rugby => write!(f, "rugby"),
             Sport::Hockey => write!(f, "hockey"),
@@ -4700,10 +4855,17 @@ impl fmt::Display for Sport {
             Sport::Volleyball => write!(f, "volleyball"),
             Sport::WaterTubing => write!(f, "water_tubing"),
             Sport::Wakesurfing => write!(f, "wakesurfing"),
+            Sport::WaterSport => write!(f, "water_sport"),
+            Sport::Archery => write!(f, "archery"),
             Sport::MixedMartialArts => write!(f, "mixed_martial_arts"),
+            Sport::MotorSports => write!(f, "motor_sports"),
             Sport::Snorkeling => write!(f, "snorkeling"),
             Sport::Dance => write!(f, "dance"),
             Sport::JumpRope => write!(f, "jump_rope"),
+            Sport::PoolApnea => write!(f, "pool_apnea"),
+            Sport::Mobility => write!(f, "mobility"),
+            Sport::Geocaching => write!(f, "geocaching"),
+            Sport::Canoeing => write!(f, "canoeing"),
             Sport::All => write!(f, "all"),
             Sport::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
         }
@@ -4763,12 +4925,18 @@ impl convert::From<u8> for Sport {
             48 => Sport::FloorClimbing,
             49 => Sport::Baseball,
             53 => Sport::Diving,
+            56 => Sport::Shooting,
+            58 => Sport::WinterSport,
+            59 => Sport::Grinding,
             62 => Sport::Hiit,
+            63 => Sport::VideoGaming,
             64 => Sport::Racket,
             65 => Sport::WheelchairPushWalk,
             66 => Sport::WheelchairPushRun,
             67 => Sport::Meditation,
+            68 => Sport::ParaSport,
             69 => Sport::DiscGolf,
+            70 => Sport::TeamSport,
             71 => Sport::Cricket,
             72 => Sport::Rugby,
             73 => Sport::Hockey,
@@ -4776,10 +4944,17 @@ impl convert::From<u8> for Sport {
             75 => Sport::Volleyball,
             76 => Sport::WaterTubing,
             77 => Sport::Wakesurfing,
+            78 => Sport::WaterSport,
+            79 => Sport::Archery,
             80 => Sport::MixedMartialArts,
+            81 => Sport::MotorSports,
             82 => Sport::Snorkeling,
             83 => Sport::Dance,
             84 => Sport::JumpRope,
+            85 => Sport::PoolApnea,
+            86 => Sport::Mobility,
+            87 => Sport::Geocaching,
+            88 => Sport::Canoeing,
             254 => Sport::All,
             _ => Sport::UnknownVariant(value),
         }
@@ -4844,12 +5019,18 @@ impl convert::From<&str> for Sport {
             "floor_climbing" => Sport::FloorClimbing,
             "baseball" => Sport::Baseball,
             "diving" => Sport::Diving,
+            "shooting" => Sport::Shooting,
+            "winter_sport" => Sport::WinterSport,
+            "grinding" => Sport::Grinding,
             "hiit" => Sport::Hiit,
+            "video_gaming" => Sport::VideoGaming,
             "racket" => Sport::Racket,
             "wheelchair_push_walk" => Sport::WheelchairPushWalk,
             "wheelchair_push_run" => Sport::WheelchairPushRun,
             "meditation" => Sport::Meditation,
+            "para_sport" => Sport::ParaSport,
             "disc_golf" => Sport::DiscGolf,
+            "team_sport" => Sport::TeamSport,
             "cricket" => Sport::Cricket,
             "rugby" => Sport::Rugby,
             "hockey" => Sport::Hockey,
@@ -4857,10 +5038,17 @@ impl convert::From<&str> for Sport {
             "volleyball" => Sport::Volleyball,
             "water_tubing" => Sport::WaterTubing,
             "wakesurfing" => Sport::Wakesurfing,
+            "water_sport" => Sport::WaterSport,
+            "archery" => Sport::Archery,
             "mixed_martial_arts" => Sport::MixedMartialArts,
+            "motor_sports" => Sport::MotorSports,
             "snorkeling" => Sport::Snorkeling,
             "dance" => Sport::Dance,
             "jump_rope" => Sport::JumpRope,
+            "pool_apnea" => Sport::PoolApnea,
+            "mobility" => Sport::Mobility,
+            "geocaching" => Sport::Geocaching,
+            "canoeing" => Sport::Canoeing,
             "all" => Sport::All,
             &_ => Sport::UnknownVariant(0),
         }
@@ -5640,8 +5828,12 @@ pub enum SubSport {
     #[doc = "Used for events where participants run, crawl through mud, climb over walls, etc."]
     Obstacle,
     Breathing,
+    #[doc = "Diving w/ closed circuit rebreather"]
+    CcrDiving,
     #[doc = "Sailing"]
     SailRace,
+    #[doc = "Generic"]
+    Expedition,
     #[doc = "Ultramarathon"]
     Ultra,
     #[doc = "Climbing"]
@@ -5650,12 +5842,30 @@ pub enum SubSport {
     Bouldering,
     #[doc = "High Intensity Interval Training"]
     Hiit,
+    #[doc = "Sailing position, operating manual winches to power boat controls"]
+    IndoorGrinding,
+    #[doc = "Hunting"]
+    HuntingWithDogs,
     #[doc = "HIIT"]
     Amrap,
     #[doc = "HIIT"]
     Emom,
     #[doc = "HIIT"]
     Tabata,
+    #[doc = "Video Gaming, Cycling, etc."]
+    Esport,
+    #[doc = "Multisport"]
+    Triathlon,
+    #[doc = "Multisport"]
+    Duathlon,
+    #[doc = "Multisport"]
+    Brick,
+    #[doc = "Multisport"]
+    SwimRun,
+    #[doc = "Multisport/Running"]
+    AdventureRace,
+    #[doc = "DEZL trucker workout training sport"]
+    TruckerWorkout,
     #[doc = "Racket"]
     Pickleball,
     #[doc = "Racket"]
@@ -5663,10 +5873,25 @@ pub enum SubSport {
     IndoorWheelchairWalk,
     IndoorWheelchairRun,
     IndoorHandCycling,
+    #[doc = "Hockey"]
+    Field,
+    #[doc = "Hockey"]
+    Ice,
+    #[doc = "Disc"]
+    Ultimate,
+    #[doc = "Racket"]
+    Platform,
+    #[doc = "Racket"]
     Squash,
+    #[doc = "Racket"]
     Badminton,
+    #[doc = "Racket"]
     Racquetball,
+    #[doc = "Racket"]
     TableTennis,
+    Overland,
+    #[doc = "Generic"]
+    TrollingMotor,
     #[doc = "Flying"]
     FlyCanopy,
     #[doc = "Flying"]
@@ -5687,6 +5912,17 @@ pub enum SubSport {
     FlyVfr,
     #[doc = "Flying"]
     FlyIfr,
+    DynamicApnea,
+    #[doc = "Cycling"]
+    Enduro,
+    #[doc = "Hiking"]
+    Rucking,
+    #[doc = "Motor sports"]
+    Rally,
+    #[doc = "Multisport"]
+    PoolTriathlon,
+    #[doc = "Cycling"]
+    EBikeEnduro,
     All,
     UnknownVariant(u8),
 }
@@ -5754,23 +5990,40 @@ impl SubSport {
                 | 58i64
                 | 59i64
                 | 62i64
+                | 63i64
                 | 65i64
+                | 66i64
                 | 67i64
                 | 68i64
                 | 69i64
                 | 70i64
+                | 71i64
+                | 72i64
                 | 73i64
                 | 74i64
                 | 75i64
+                | 77i64
+                | 78i64
+                | 79i64
+                | 80i64
+                | 81i64
+                | 82i64
+                | 83i64
                 | 84i64
                 | 85i64
                 | 86i64
                 | 87i64
                 | 88i64
+                | 90i64
+                | 91i64
+                | 92i64
+                | 93i64
                 | 94i64
                 | 95i64
                 | 96i64
                 | 97i64
+                | 98i64
+                | 99i64
                 | 110i64
                 | 111i64
                 | 112i64
@@ -5781,6 +6034,12 @@ impl SubSport {
                 | 117i64
                 | 118i64
                 | 119i64
+                | 121i64
+                | 123i64
+                | 124i64
+                | 125i64
+                | 126i64
+                | 127i64
                 | 254i64
         )
     }
@@ -5847,23 +6106,40 @@ impl SubSport {
             SubSport::VirtualActivity => 58,
             SubSport::Obstacle => 59,
             SubSport::Breathing => 62,
+            SubSport::CcrDiving => 63,
             SubSport::SailRace => 65,
+            SubSport::Expedition => 66,
             SubSport::Ultra => 67,
             SubSport::IndoorClimbing => 68,
             SubSport::Bouldering => 69,
             SubSport::Hiit => 70,
+            SubSport::IndoorGrinding => 71,
+            SubSport::HuntingWithDogs => 72,
             SubSport::Amrap => 73,
             SubSport::Emom => 74,
             SubSport::Tabata => 75,
+            SubSport::Esport => 77,
+            SubSport::Triathlon => 78,
+            SubSport::Duathlon => 79,
+            SubSport::Brick => 80,
+            SubSport::SwimRun => 81,
+            SubSport::AdventureRace => 82,
+            SubSport::TruckerWorkout => 83,
             SubSport::Pickleball => 84,
             SubSport::Padel => 85,
             SubSport::IndoorWheelchairWalk => 86,
             SubSport::IndoorWheelchairRun => 87,
             SubSport::IndoorHandCycling => 88,
+            SubSport::Field => 90,
+            SubSport::Ice => 91,
+            SubSport::Ultimate => 92,
+            SubSport::Platform => 93,
             SubSport::Squash => 94,
             SubSport::Badminton => 95,
             SubSport::Racquetball => 96,
             SubSport::TableTennis => 97,
+            SubSport::Overland => 98,
+            SubSport::TrollingMotor => 99,
             SubSport::FlyCanopy => 110,
             SubSport::FlyParaglide => 111,
             SubSport::FlyParamotor => 112,
@@ -5874,6 +6150,12 @@ impl SubSport {
             SubSport::FlyWx => 117,
             SubSport::FlyVfr => 118,
             SubSport::FlyIfr => 119,
+            SubSport::DynamicApnea => 121,
+            SubSport::Enduro => 123,
+            SubSport::Rucking => 124,
+            SubSport::Rally => 125,
+            SubSport::PoolTriathlon => 126,
+            SubSport::EBikeEnduro => 127,
             SubSport::All => 254,
             SubSport::UnknownVariant(value) => value,
         }
@@ -5946,23 +6228,40 @@ impl fmt::Display for SubSport {
             SubSport::VirtualActivity => write!(f, "virtual_activity"),
             SubSport::Obstacle => write!(f, "obstacle"),
             SubSport::Breathing => write!(f, "breathing"),
+            SubSport::CcrDiving => write!(f, "ccr_diving"),
             SubSport::SailRace => write!(f, "sail_race"),
+            SubSport::Expedition => write!(f, "expedition"),
             SubSport::Ultra => write!(f, "ultra"),
             SubSport::IndoorClimbing => write!(f, "indoor_climbing"),
             SubSport::Bouldering => write!(f, "bouldering"),
             SubSport::Hiit => write!(f, "hiit"),
+            SubSport::IndoorGrinding => write!(f, "indoor_grinding"),
+            SubSport::HuntingWithDogs => write!(f, "hunting_with_dogs"),
             SubSport::Amrap => write!(f, "amrap"),
             SubSport::Emom => write!(f, "emom"),
             SubSport::Tabata => write!(f, "tabata"),
+            SubSport::Esport => write!(f, "esport"),
+            SubSport::Triathlon => write!(f, "triathlon"),
+            SubSport::Duathlon => write!(f, "duathlon"),
+            SubSport::Brick => write!(f, "brick"),
+            SubSport::SwimRun => write!(f, "swim_run"),
+            SubSport::AdventureRace => write!(f, "adventure_race"),
+            SubSport::TruckerWorkout => write!(f, "trucker_workout"),
             SubSport::Pickleball => write!(f, "pickleball"),
             SubSport::Padel => write!(f, "padel"),
             SubSport::IndoorWheelchairWalk => write!(f, "indoor_wheelchair_walk"),
             SubSport::IndoorWheelchairRun => write!(f, "indoor_wheelchair_run"),
             SubSport::IndoorHandCycling => write!(f, "indoor_hand_cycling"),
+            SubSport::Field => write!(f, "field"),
+            SubSport::Ice => write!(f, "ice"),
+            SubSport::Ultimate => write!(f, "ultimate"),
+            SubSport::Platform => write!(f, "platform"),
             SubSport::Squash => write!(f, "squash"),
             SubSport::Badminton => write!(f, "badminton"),
             SubSport::Racquetball => write!(f, "racquetball"),
             SubSport::TableTennis => write!(f, "table_tennis"),
+            SubSport::Overland => write!(f, "overland"),
+            SubSport::TrollingMotor => write!(f, "trolling_motor"),
             SubSport::FlyCanopy => write!(f, "fly_canopy"),
             SubSport::FlyParaglide => write!(f, "fly_paraglide"),
             SubSport::FlyParamotor => write!(f, "fly_paramotor"),
@@ -5973,6 +6272,12 @@ impl fmt::Display for SubSport {
             SubSport::FlyWx => write!(f, "fly_wx"),
             SubSport::FlyVfr => write!(f, "fly_vfr"),
             SubSport::FlyIfr => write!(f, "fly_ifr"),
+            SubSport::DynamicApnea => write!(f, "dynamic_apnea"),
+            SubSport::Enduro => write!(f, "enduro"),
+            SubSport::Rucking => write!(f, "rucking"),
+            SubSport::Rally => write!(f, "rally"),
+            SubSport::PoolTriathlon => write!(f, "pool_triathlon"),
+            SubSport::EBikeEnduro => write!(f, "e_bike_enduro"),
             SubSport::All => write!(f, "all"),
             SubSport::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
         }
@@ -6042,23 +6347,40 @@ impl convert::From<u8> for SubSport {
             58 => SubSport::VirtualActivity,
             59 => SubSport::Obstacle,
             62 => SubSport::Breathing,
+            63 => SubSport::CcrDiving,
             65 => SubSport::SailRace,
+            66 => SubSport::Expedition,
             67 => SubSport::Ultra,
             68 => SubSport::IndoorClimbing,
             69 => SubSport::Bouldering,
             70 => SubSport::Hiit,
+            71 => SubSport::IndoorGrinding,
+            72 => SubSport::HuntingWithDogs,
             73 => SubSport::Amrap,
             74 => SubSport::Emom,
             75 => SubSport::Tabata,
+            77 => SubSport::Esport,
+            78 => SubSport::Triathlon,
+            79 => SubSport::Duathlon,
+            80 => SubSport::Brick,
+            81 => SubSport::SwimRun,
+            82 => SubSport::AdventureRace,
+            83 => SubSport::TruckerWorkout,
             84 => SubSport::Pickleball,
             85 => SubSport::Padel,
             86 => SubSport::IndoorWheelchairWalk,
             87 => SubSport::IndoorWheelchairRun,
             88 => SubSport::IndoorHandCycling,
+            90 => SubSport::Field,
+            91 => SubSport::Ice,
+            92 => SubSport::Ultimate,
+            93 => SubSport::Platform,
             94 => SubSport::Squash,
             95 => SubSport::Badminton,
             96 => SubSport::Racquetball,
             97 => SubSport::TableTennis,
+            98 => SubSport::Overland,
+            99 => SubSport::TrollingMotor,
             110 => SubSport::FlyCanopy,
             111 => SubSport::FlyParaglide,
             112 => SubSport::FlyParamotor,
@@ -6069,6 +6391,12 @@ impl convert::From<u8> for SubSport {
             117 => SubSport::FlyWx,
             118 => SubSport::FlyVfr,
             119 => SubSport::FlyIfr,
+            121 => SubSport::DynamicApnea,
+            123 => SubSport::Enduro,
+            124 => SubSport::Rucking,
+            125 => SubSport::Rally,
+            126 => SubSport::PoolTriathlon,
+            127 => SubSport::EBikeEnduro,
             254 => SubSport::All,
             _ => SubSport::UnknownVariant(value),
         }
@@ -6143,23 +6471,40 @@ impl convert::From<&str> for SubSport {
             "virtual_activity" => SubSport::VirtualActivity,
             "obstacle" => SubSport::Obstacle,
             "breathing" => SubSport::Breathing,
+            "ccr_diving" => SubSport::CcrDiving,
             "sail_race" => SubSport::SailRace,
+            "expedition" => SubSport::Expedition,
             "ultra" => SubSport::Ultra,
             "indoor_climbing" => SubSport::IndoorClimbing,
             "bouldering" => SubSport::Bouldering,
             "hiit" => SubSport::Hiit,
+            "indoor_grinding" => SubSport::IndoorGrinding,
+            "hunting_with_dogs" => SubSport::HuntingWithDogs,
             "amrap" => SubSport::Amrap,
             "emom" => SubSport::Emom,
             "tabata" => SubSport::Tabata,
+            "esport" => SubSport::Esport,
+            "triathlon" => SubSport::Triathlon,
+            "duathlon" => SubSport::Duathlon,
+            "brick" => SubSport::Brick,
+            "swim_run" => SubSport::SwimRun,
+            "adventure_race" => SubSport::AdventureRace,
+            "trucker_workout" => SubSport::TruckerWorkout,
             "pickleball" => SubSport::Pickleball,
             "padel" => SubSport::Padel,
             "indoor_wheelchair_walk" => SubSport::IndoorWheelchairWalk,
             "indoor_wheelchair_run" => SubSport::IndoorWheelchairRun,
             "indoor_hand_cycling" => SubSport::IndoorHandCycling,
+            "field" => SubSport::Field,
+            "ice" => SubSport::Ice,
+            "ultimate" => SubSport::Ultimate,
+            "platform" => SubSport::Platform,
             "squash" => SubSport::Squash,
             "badminton" => SubSport::Badminton,
             "racquetball" => SubSport::Racquetball,
             "table_tennis" => SubSport::TableTennis,
+            "overland" => SubSport::Overland,
+            "trolling_motor" => SubSport::TrollingMotor,
             "fly_canopy" => SubSport::FlyCanopy,
             "fly_paraglide" => SubSport::FlyParaglide,
             "fly_paramotor" => SubSport::FlyParamotor,
@@ -6170,6 +6515,12 @@ impl convert::From<&str> for SubSport {
             "fly_wx" => SubSport::FlyWx,
             "fly_vfr" => SubSport::FlyVfr,
             "fly_ifr" => SubSport::FlyIfr,
+            "dynamic_apnea" => SubSport::DynamicApnea,
+            "enduro" => SubSport::Enduro,
+            "rucking" => SubSport::Rucking,
+            "rally" => SubSport::Rally,
+            "pool_triathlon" => SubSport::PoolTriathlon,
+            "e_bike_enduro" => SubSport::EBikeEnduro,
             "all" => SubSport::All,
             &_ => SubSport::UnknownVariant(0),
         }
@@ -9223,6 +9574,21 @@ pub enum Manufacturer {
     TektroRacingProducts,
     DaradInnovationCorporation,
     Cycloptim,
+    Runna,
+    Zepp,
+    Peloton,
+    Carv,
+    Tissot,
+    RealVelo,
+    Wetech,
+    Jespr,
+    Huawei,
+    Gotoes,
+    CadenceApp,
+    UnaWatch,
+    Tymewear,
+    ExposureLights,
+    FortoCycling,
     Actigraphcorp,
     Value(u16),
 }
@@ -9460,6 +9826,21 @@ impl Manufacturer {
                 | 333i64
                 | 334i64
                 | 335i64
+                | 337i64
+                | 339i64
+                | 340i64
+                | 341i64
+                | 342i64
+                | 345i64
+                | 346i64
+                | 347i64
+                | 348i64
+                | 349i64
+                | 350i64
+                | 351i64
+                | 352i64
+                | 353i64
+                | 354i64
                 | 5759i64
         )
     }
@@ -9696,6 +10077,21 @@ impl Manufacturer {
             Manufacturer::TektroRacingProducts => 333,
             Manufacturer::DaradInnovationCorporation => 334,
             Manufacturer::Cycloptim => 335,
+            Manufacturer::Runna => 337,
+            Manufacturer::Zepp => 339,
+            Manufacturer::Peloton => 340,
+            Manufacturer::Carv => 341,
+            Manufacturer::Tissot => 342,
+            Manufacturer::RealVelo => 345,
+            Manufacturer::Wetech => 346,
+            Manufacturer::Jespr => 347,
+            Manufacturer::Huawei => 348,
+            Manufacturer::Gotoes => 349,
+            Manufacturer::CadenceApp => 350,
+            Manufacturer::UnaWatch => 351,
+            Manufacturer::Tymewear => 352,
+            Manufacturer::ExposureLights => 353,
+            Manufacturer::FortoCycling => 354,
             Manufacturer::Actigraphcorp => 5759,
             Manufacturer::Value(value) => value,
         }
@@ -9938,6 +10334,21 @@ impl fmt::Display for Manufacturer {
             Manufacturer::TektroRacingProducts => write!(f, "tektro_racing_products"),
             Manufacturer::DaradInnovationCorporation => write!(f, "darad_innovation_corporation"),
             Manufacturer::Cycloptim => write!(f, "cycloptim"),
+            Manufacturer::Runna => write!(f, "runna"),
+            Manufacturer::Zepp => write!(f, "zepp"),
+            Manufacturer::Peloton => write!(f, "peloton"),
+            Manufacturer::Carv => write!(f, "carv"),
+            Manufacturer::Tissot => write!(f, "tissot"),
+            Manufacturer::RealVelo => write!(f, "real_velo"),
+            Manufacturer::Wetech => write!(f, "wetech"),
+            Manufacturer::Jespr => write!(f, "jespr"),
+            Manufacturer::Huawei => write!(f, "huawei"),
+            Manufacturer::Gotoes => write!(f, "gotoes"),
+            Manufacturer::CadenceApp => write!(f, "cadence_app"),
+            Manufacturer::UnaWatch => write!(f, "una_watch"),
+            Manufacturer::Tymewear => write!(f, "tymewear"),
+            Manufacturer::ExposureLights => write!(f, "exposure_lights"),
+            Manufacturer::FortoCycling => write!(f, "forto_cycling"),
             Manufacturer::Actigraphcorp => write!(f, "actigraphcorp"),
             Manufacturer::Value(value) => write!(f, "{}", value),
         }
@@ -10177,6 +10588,21 @@ impl convert::From<u16> for Manufacturer {
             333 => Manufacturer::TektroRacingProducts,
             334 => Manufacturer::DaradInnovationCorporation,
             335 => Manufacturer::Cycloptim,
+            337 => Manufacturer::Runna,
+            339 => Manufacturer::Zepp,
+            340 => Manufacturer::Peloton,
+            341 => Manufacturer::Carv,
+            342 => Manufacturer::Tissot,
+            345 => Manufacturer::RealVelo,
+            346 => Manufacturer::Wetech,
+            347 => Manufacturer::Jespr,
+            348 => Manufacturer::Huawei,
+            349 => Manufacturer::Gotoes,
+            350 => Manufacturer::CadenceApp,
+            351 => Manufacturer::UnaWatch,
+            352 => Manufacturer::Tymewear,
+            353 => Manufacturer::ExposureLights,
+            354 => Manufacturer::FortoCycling,
             5759 => Manufacturer::Actigraphcorp,
             _ => Manufacturer::Value(value),
         }
@@ -10421,6 +10847,21 @@ impl convert::From<&str> for Manufacturer {
             "tektro_racing_products" => Manufacturer::TektroRacingProducts,
             "darad_innovation_corporation" => Manufacturer::DaradInnovationCorporation,
             "cycloptim" => Manufacturer::Cycloptim,
+            "runna" => Manufacturer::Runna,
+            "zepp" => Manufacturer::Zepp,
+            "peloton" => Manufacturer::Peloton,
+            "carv" => Manufacturer::Carv,
+            "tissot" => Manufacturer::Tissot,
+            "real_velo" => Manufacturer::RealVelo,
+            "wetech" => Manufacturer::Wetech,
+            "jespr" => Manufacturer::Jespr,
+            "huawei" => Manufacturer::Huawei,
+            "gotoes" => Manufacturer::Gotoes,
+            "cadence_app" => Manufacturer::CadenceApp,
+            "una_watch" => Manufacturer::UnaWatch,
+            "tymewear" => Manufacturer::Tymewear,
+            "exposure_lights" => Manufacturer::ExposureLights,
+            "forto_cycling" => Manufacturer::FortoCycling,
             "actigraphcorp" => Manufacturer::Actigraphcorp,
             &_ => Manufacturer::Value(0),
         }
@@ -10439,7 +10880,7 @@ impl Serialize for Manufacturer {
 }
 #[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
 pub enum GarminProduct {
-    ApproachG12Asia,
+    Hrm1,
     #[doc = "AXH01 HRM chipset"]
     Axh01,
     Axb01,
@@ -10607,7 +11048,6 @@ pub enum GarminProduct {
     Hrm4Run,
     EpixJapan,
     VivoActiveHr,
-    ApproachG12,
     VivoSmartGpsHr,
     VivoSmartHr,
     VivoSmartHrAsia,
@@ -10823,6 +11263,7 @@ pub enum GarminProduct {
     Fenix7sApac,
     Fenix7Apac,
     Fenix7xApac,
+    ApproachG12,
     DescentMk2sAsia,
     ApproachS42,
     EpixGen2,
@@ -10837,6 +11278,7 @@ pub enum GarminProduct {
     Fr255SmallMusic,
     Fr255,
     Fr255Small,
+    ApproachG12Asia,
     ApproachS42Asia,
     DescentG1,
     Venu2PlusAsia,
@@ -10908,11 +11350,16 @@ pub enum GarminProduct {
     MarqGen2Commander,
     #[doc = "aka the Lily 2 Active"]
     LilyAthlete,
+    #[doc = "Rally 110/210"]
+    RallyX10,
     Fenix8Solar,
     Fenix8SolarLarge,
     Fenix8Small,
     Fenix8,
     D2Mach1Pro,
+    Fr970,
+    Fr570Large,
+    Fr570Small,
     Enduro3,
     InstinctE40mm,
     InstinctE45mm,
@@ -10920,14 +11367,43 @@ pub enum GarminProduct {
     Instinct3Amoled45mm,
     Instinct3Amoled50mm,
     DescentG2,
+    Fenix7ProSolarNoWifi,
+    VenuX1,
     Hrm200,
     Vivoactive6,
+    Fenix8Pro,
+    Edge550,
+    Edge850,
+    Venu4,
+    Venu4s,
     ApproachS44,
+    EdgeMtb,
     ApproachS50,
     FenixE,
+    InstinctCrossoverAmoled,
+    Bounce2,
     Instinct3Solar50mm,
     Tactix8Amoled,
     Tactix8Solar,
+    Fr170Music,
+    Fr170,
+    ApproachJ1,
+    ApproachS7243mm,
+    ApproachS7247mm,
+    D2Mach2,
+    Fr702026,
+    D2AirX15,
+    Fenix9Pro43mm,
+    Fenix9Pro47mm,
+    Fenix9Pro51mm,
+    Fenix9ProSolar47mm,
+    Fenix9ProSolar51mm,
+    CirqaSmartBand,
+    D2Mach2Pro,
+    Fenix943mm,
+    #[doc = "47mm & 57mm"]
+    Fenix9,
+    Enduro4,
     #[doc = "SDM4 footpod"]
     Sdm4,
     EdgeRemote,
@@ -10938,6 +11414,11 @@ pub enum GarminProduct {
     TacxTrainingAppAndroid,
     TacxTrainingAppIos,
     TacxTrainingAppLegacy,
+    TrainingPeaksVirtualIos,
+    TrainingPeaksVirtualAndroid,
+    TrainingPeaksVirtualWindows,
+    TrainingPeaksVirtualMacOs,
+    TrainingPeaksVirtualAppleTv,
     ConnectiqSimulator,
     AndroidAntplusPlugin,
     #[doc = "Garmin Connect website"]
@@ -11097,7 +11578,6 @@ impl GarminProduct {
                 | 2327i64
                 | 2332i64
                 | 2337i64
-                | 2343i64
                 | 2347i64
                 | 2348i64
                 | 2361i64
@@ -11305,6 +11785,7 @@ impl GarminProduct {
                 | 3908i64
                 | 3909i64
                 | 3910i64
+                | 3927i64
                 | 3930i64
                 | 3934i64
                 | 3943i64
@@ -11319,6 +11800,7 @@ impl GarminProduct {
                 | 3991i64
                 | 3992i64
                 | 3993i64
+                | 4001i64
                 | 4002i64
                 | 4005i64
                 | 4017i64
@@ -11376,11 +11858,15 @@ impl GarminProduct {
                 | 4446i64
                 | 4472i64
                 | 4477i64
+                | 4525i64
                 | 4532i64
                 | 4533i64
                 | 4534i64
                 | 4536i64
                 | 4556i64
+                | 4565i64
+                | 4570i64
+                | 4574i64
                 | 4575i64
                 | 4583i64
                 | 4584i64
@@ -11388,14 +11874,42 @@ impl GarminProduct {
                 | 4586i64
                 | 4587i64
                 | 4588i64
+                | 4595i64
+                | 4603i64
                 | 4606i64
                 | 4625i64
+                | 4631i64
+                | 4633i64
+                | 4634i64
+                | 4643i64
+                | 4644i64
                 | 4647i64
+                | 4655i64
                 | 4656i64
                 | 4666i64
+                | 4678i64
+                | 4745i64
                 | 4759i64
                 | 4775i64
                 | 4776i64
+                | 4814i64
+                | 4815i64
+                | 4825i64
+                | 4874i64
+                | 4875i64
+                | 4879i64
+                | 4916i64
+                | 4944i64
+                | 4952i64
+                | 4953i64
+                | 4954i64
+                | 4955i64
+                | 4956i64
+                | 5019i64
+                | 5056i64
+                | 5133i64
+                | 5134i64
+                | 5169i64
                 | 10007i64
                 | 10014i64
                 | 20119i64
@@ -11405,6 +11919,11 @@ impl GarminProduct {
                 | 30045i64
                 | 30046i64
                 | 30047i64
+                | 30059i64
+                | 30060i64
+                | 30061i64
+                | 30062i64
+                | 30063i64
                 | 65531i64
                 | 65532i64
                 | 65534i64
@@ -11412,7 +11931,7 @@ impl GarminProduct {
     }
     pub fn as_u16(self) -> u16 {
         match self {
-            GarminProduct::ApproachG12Asia => 1,
+            GarminProduct::Hrm1 => 1,
             GarminProduct::Axh01 => 2,
             GarminProduct::Axb01 => 3,
             GarminProduct::Axb02 => 4,
@@ -11562,7 +12081,6 @@ impl GarminProduct {
             GarminProduct::Hrm4Run => 2327,
             GarminProduct::EpixJapan => 2332,
             GarminProduct::VivoActiveHr => 2337,
-            GarminProduct::ApproachG12 => 2343,
             GarminProduct::VivoSmartGpsHr => 2347,
             GarminProduct::VivoSmartHr => 2348,
             GarminProduct::VivoSmartHrAsia => 2361,
@@ -11770,6 +12288,7 @@ impl GarminProduct {
             GarminProduct::Fenix7sApac => 3908,
             GarminProduct::Fenix7Apac => 3909,
             GarminProduct::Fenix7xApac => 3910,
+            GarminProduct::ApproachG12 => 3927,
             GarminProduct::DescentMk2sAsia => 3930,
             GarminProduct::ApproachS42 => 3934,
             GarminProduct::EpixGen2 => 3943,
@@ -11784,6 +12303,7 @@ impl GarminProduct {
             GarminProduct::Fr255SmallMusic => 3991,
             GarminProduct::Fr255 => 3992,
             GarminProduct::Fr255Small => 3993,
+            GarminProduct::ApproachG12Asia => 4001,
             GarminProduct::ApproachS42Asia => 4002,
             GarminProduct::DescentG1 => 4005,
             GarminProduct::Venu2PlusAsia => 4017,
@@ -11841,11 +12361,15 @@ impl GarminProduct {
             GarminProduct::HrmFit => 4446,
             GarminProduct::MarqGen2Commander => 4472,
             GarminProduct::LilyAthlete => 4477,
+            GarminProduct::RallyX10 => 4525,
             GarminProduct::Fenix8Solar => 4532,
             GarminProduct::Fenix8SolarLarge => 4533,
             GarminProduct::Fenix8Small => 4534,
             GarminProduct::Fenix8 => 4536,
             GarminProduct::D2Mach1Pro => 4556,
+            GarminProduct::Fr970 => 4565,
+            GarminProduct::Fr570Large => 4570,
+            GarminProduct::Fr570Small => 4574,
             GarminProduct::Enduro3 => 4575,
             GarminProduct::InstinctE40mm => 4583,
             GarminProduct::InstinctE45mm => 4584,
@@ -11853,14 +12377,42 @@ impl GarminProduct {
             GarminProduct::Instinct3Amoled45mm => 4586,
             GarminProduct::Instinct3Amoled50mm => 4587,
             GarminProduct::DescentG2 => 4588,
+            GarminProduct::Fenix7ProSolarNoWifi => 4595,
+            GarminProduct::VenuX1 => 4603,
             GarminProduct::Hrm200 => 4606,
             GarminProduct::Vivoactive6 => 4625,
+            GarminProduct::Fenix8Pro => 4631,
+            GarminProduct::Edge550 => 4633,
+            GarminProduct::Edge850 => 4634,
+            GarminProduct::Venu4 => 4643,
+            GarminProduct::Venu4s => 4644,
             GarminProduct::ApproachS44 => 4647,
+            GarminProduct::EdgeMtb => 4655,
             GarminProduct::ApproachS50 => 4656,
             GarminProduct::FenixE => 4666,
+            GarminProduct::InstinctCrossoverAmoled => 4678,
+            GarminProduct::Bounce2 => 4745,
             GarminProduct::Instinct3Solar50mm => 4759,
             GarminProduct::Tactix8Amoled => 4775,
             GarminProduct::Tactix8Solar => 4776,
+            GarminProduct::Fr170Music => 4814,
+            GarminProduct::Fr170 => 4815,
+            GarminProduct::ApproachJ1 => 4825,
+            GarminProduct::ApproachS7243mm => 4874,
+            GarminProduct::ApproachS7247mm => 4875,
+            GarminProduct::D2Mach2 => 4879,
+            GarminProduct::Fr702026 => 4916,
+            GarminProduct::D2AirX15 => 4944,
+            GarminProduct::Fenix9Pro43mm => 4952,
+            GarminProduct::Fenix9Pro47mm => 4953,
+            GarminProduct::Fenix9Pro51mm => 4954,
+            GarminProduct::Fenix9ProSolar47mm => 4955,
+            GarminProduct::Fenix9ProSolar51mm => 4956,
+            GarminProduct::CirqaSmartBand => 5019,
+            GarminProduct::D2Mach2Pro => 5056,
+            GarminProduct::Fenix943mm => 5133,
+            GarminProduct::Fenix9 => 5134,
+            GarminProduct::Enduro4 => 5169,
             GarminProduct::Sdm4 => 10007,
             GarminProduct::EdgeRemote => 10014,
             GarminProduct::TrainingCenter => 20119,
@@ -11870,6 +12422,11 @@ impl GarminProduct {
             GarminProduct::TacxTrainingAppAndroid => 30045,
             GarminProduct::TacxTrainingAppIos => 30046,
             GarminProduct::TacxTrainingAppLegacy => 30047,
+            GarminProduct::TrainingPeaksVirtualIos => 30059,
+            GarminProduct::TrainingPeaksVirtualAndroid => 30060,
+            GarminProduct::TrainingPeaksVirtualWindows => 30061,
+            GarminProduct::TrainingPeaksVirtualMacOs => 30062,
+            GarminProduct::TrainingPeaksVirtualAppleTv => 30063,
             GarminProduct::ConnectiqSimulator => 65531,
             GarminProduct::AndroidAntplusPlugin => 65532,
             GarminProduct::Connect => 65534,
@@ -11883,7 +12440,7 @@ impl GarminProduct {
 impl fmt::Display for GarminProduct {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match &self {
-            GarminProduct::ApproachG12Asia => write!(f, "approach_g12_asia"),
+            GarminProduct::Hrm1 => write!(f, "hrm1"),
             GarminProduct::Axh01 => write!(f, "axh01"),
             GarminProduct::Axb01 => write!(f, "axb01"),
             GarminProduct::Axb02 => write!(f, "axb02"),
@@ -12039,7 +12596,6 @@ impl fmt::Display for GarminProduct {
             GarminProduct::Hrm4Run => write!(f, "hrm4_run"),
             GarminProduct::EpixJapan => write!(f, "epix_japan"),
             GarminProduct::VivoActiveHr => write!(f, "vivo_active_hr"),
-            GarminProduct::ApproachG12 => write!(f, "approach_g12"),
             GarminProduct::VivoSmartGpsHr => write!(f, "vivo_smart_gps_hr"),
             GarminProduct::VivoSmartHr => write!(f, "vivo_smart_hr"),
             GarminProduct::VivoSmartHrAsia => write!(f, "vivo_smart_hr_asia"),
@@ -12247,6 +12803,7 @@ impl fmt::Display for GarminProduct {
             GarminProduct::Fenix7sApac => write!(f, "fenix7s_apac"),
             GarminProduct::Fenix7Apac => write!(f, "fenix7_apac"),
             GarminProduct::Fenix7xApac => write!(f, "fenix7x_apac"),
+            GarminProduct::ApproachG12 => write!(f, "approach_g12"),
             GarminProduct::DescentMk2sAsia => write!(f, "descent_mk2s_asia"),
             GarminProduct::ApproachS42 => write!(f, "approach_s42"),
             GarminProduct::EpixGen2 => write!(f, "epix_gen2"),
@@ -12261,6 +12818,7 @@ impl fmt::Display for GarminProduct {
             GarminProduct::Fr255SmallMusic => write!(f, "fr255_small_music"),
             GarminProduct::Fr255 => write!(f, "fr255"),
             GarminProduct::Fr255Small => write!(f, "fr255_small"),
+            GarminProduct::ApproachG12Asia => write!(f, "approach_g12_asia"),
             GarminProduct::ApproachS42Asia => write!(f, "approach_s42_asia"),
             GarminProduct::DescentG1 => write!(f, "descent_g1"),
             GarminProduct::Venu2PlusAsia => write!(f, "venu2_plus_asia"),
@@ -12318,11 +12876,15 @@ impl fmt::Display for GarminProduct {
             GarminProduct::HrmFit => write!(f, "hrm_fit"),
             GarminProduct::MarqGen2Commander => write!(f, "marq_gen2_commander"),
             GarminProduct::LilyAthlete => write!(f, "lily_athlete"),
+            GarminProduct::RallyX10 => write!(f, "rally_x10"),
             GarminProduct::Fenix8Solar => write!(f, "fenix8_solar"),
             GarminProduct::Fenix8SolarLarge => write!(f, "fenix8_solar_large"),
             GarminProduct::Fenix8Small => write!(f, "fenix8_small"),
             GarminProduct::Fenix8 => write!(f, "fenix8"),
             GarminProduct::D2Mach1Pro => write!(f, "d2_mach1_pro"),
+            GarminProduct::Fr970 => write!(f, "fr970"),
+            GarminProduct::Fr570Large => write!(f, "fr570_large"),
+            GarminProduct::Fr570Small => write!(f, "fr570_small"),
             GarminProduct::Enduro3 => write!(f, "enduro3"),
             GarminProduct::InstinctE40mm => write!(f, "instinctE_40mm"),
             GarminProduct::InstinctE45mm => write!(f, "instinctE_45mm"),
@@ -12330,14 +12892,42 @@ impl fmt::Display for GarminProduct {
             GarminProduct::Instinct3Amoled45mm => write!(f, "instinct3_amoled_45mm"),
             GarminProduct::Instinct3Amoled50mm => write!(f, "instinct3_amoled_50mm"),
             GarminProduct::DescentG2 => write!(f, "descent_g2"),
+            GarminProduct::Fenix7ProSolarNoWifi => write!(f, "fenix7_pro_solar_no_wifi"),
+            GarminProduct::VenuX1 => write!(f, "venu_x1"),
             GarminProduct::Hrm200 => write!(f, "hrm_200"),
             GarminProduct::Vivoactive6 => write!(f, "vivoactive6"),
+            GarminProduct::Fenix8Pro => write!(f, "fenix8_pro"),
+            GarminProduct::Edge550 => write!(f, "edge_550"),
+            GarminProduct::Edge850 => write!(f, "edge_850"),
+            GarminProduct::Venu4 => write!(f, "venu4"),
+            GarminProduct::Venu4s => write!(f, "venu4s"),
             GarminProduct::ApproachS44 => write!(f, "approachS44"),
+            GarminProduct::EdgeMtb => write!(f, "edge_mtb"),
             GarminProduct::ApproachS50 => write!(f, "approachS50"),
             GarminProduct::FenixE => write!(f, "fenix_e"),
+            GarminProduct::InstinctCrossoverAmoled => write!(f, "instinct_crossover_amoled"),
+            GarminProduct::Bounce2 => write!(f, "bounce2"),
             GarminProduct::Instinct3Solar50mm => write!(f, "instinct3_solar_50mm"),
             GarminProduct::Tactix8Amoled => write!(f, "tactix8_amoled"),
             GarminProduct::Tactix8Solar => write!(f, "tactix8_solar"),
+            GarminProduct::Fr170Music => write!(f, "fr170_music"),
+            GarminProduct::Fr170 => write!(f, "fr170"),
+            GarminProduct::ApproachJ1 => write!(f, "approach_j1"),
+            GarminProduct::ApproachS7243mm => write!(f, "approach_s72_43mm"),
+            GarminProduct::ApproachS7247mm => write!(f, "approach_s72_47mm"),
+            GarminProduct::D2Mach2 => write!(f, "d2_mach2"),
+            GarminProduct::Fr702026 => write!(f, "fr70_2026"),
+            GarminProduct::D2AirX15 => write!(f, "d2_air_x15"),
+            GarminProduct::Fenix9Pro43mm => write!(f, "fenix9_pro_43mm"),
+            GarminProduct::Fenix9Pro47mm => write!(f, "fenix9_pro_47mm"),
+            GarminProduct::Fenix9Pro51mm => write!(f, "fenix9_pro_51mm"),
+            GarminProduct::Fenix9ProSolar47mm => write!(f, "fenix9_pro_solar_47mm"),
+            GarminProduct::Fenix9ProSolar51mm => write!(f, "fenix9_pro_solar_51mm"),
+            GarminProduct::CirqaSmartBand => write!(f, "cirqa_smart_band"),
+            GarminProduct::D2Mach2Pro => write!(f, "d2_mach2_pro"),
+            GarminProduct::Fenix943mm => write!(f, "fenix9_43mm"),
+            GarminProduct::Fenix9 => write!(f, "fenix9"),
+            GarminProduct::Enduro4 => write!(f, "enduro4"),
             GarminProduct::Sdm4 => write!(f, "sdm4"),
             GarminProduct::EdgeRemote => write!(f, "edge_remote"),
             GarminProduct::TrainingCenter => write!(f, "training_center"),
@@ -12349,6 +12939,17 @@ impl fmt::Display for GarminProduct {
             GarminProduct::TacxTrainingAppAndroid => write!(f, "tacx_training_app_android"),
             GarminProduct::TacxTrainingAppIos => write!(f, "tacx_training_app_ios"),
             GarminProduct::TacxTrainingAppLegacy => write!(f, "tacx_training_app_legacy"),
+            GarminProduct::TrainingPeaksVirtualIos => write!(f, "training_peaks_virtual_ios"),
+            GarminProduct::TrainingPeaksVirtualAndroid => {
+                write!(f, "training_peaks_virtual_android")
+            }
+            GarminProduct::TrainingPeaksVirtualWindows => {
+                write!(f, "training_peaks_virtual_windows")
+            }
+            GarminProduct::TrainingPeaksVirtualMacOs => write!(f, "training_peaks_virtual_mac_os"),
+            GarminProduct::TrainingPeaksVirtualAppleTv => {
+                write!(f, "training_peaks_virtual_apple_tv")
+            }
             GarminProduct::ConnectiqSimulator => write!(f, "connectiq_simulator"),
             GarminProduct::AndroidAntplusPlugin => write!(f, "android_antplus_plugin"),
             GarminProduct::Connect => write!(f, "connect"),
@@ -12359,7 +12960,7 @@ impl fmt::Display for GarminProduct {
 impl convert::From<u16> for GarminProduct {
     fn from(value: u16) -> Self {
         match value {
-            1 => GarminProduct::ApproachG12Asia,
+            1 => GarminProduct::Hrm1,
             2 => GarminProduct::Axh01,
             3 => GarminProduct::Axb01,
             4 => GarminProduct::Axb02,
@@ -12509,7 +13110,6 @@ impl convert::From<u16> for GarminProduct {
             2327 => GarminProduct::Hrm4Run,
             2332 => GarminProduct::EpixJapan,
             2337 => GarminProduct::VivoActiveHr,
-            2343 => GarminProduct::ApproachG12,
             2347 => GarminProduct::VivoSmartGpsHr,
             2348 => GarminProduct::VivoSmartHr,
             2361 => GarminProduct::VivoSmartHrAsia,
@@ -12717,6 +13317,7 @@ impl convert::From<u16> for GarminProduct {
             3908 => GarminProduct::Fenix7sApac,
             3909 => GarminProduct::Fenix7Apac,
             3910 => GarminProduct::Fenix7xApac,
+            3927 => GarminProduct::ApproachG12,
             3930 => GarminProduct::DescentMk2sAsia,
             3934 => GarminProduct::ApproachS42,
             3943 => GarminProduct::EpixGen2,
@@ -12731,6 +13332,7 @@ impl convert::From<u16> for GarminProduct {
             3991 => GarminProduct::Fr255SmallMusic,
             3992 => GarminProduct::Fr255,
             3993 => GarminProduct::Fr255Small,
+            4001 => GarminProduct::ApproachG12Asia,
             4002 => GarminProduct::ApproachS42Asia,
             4005 => GarminProduct::DescentG1,
             4017 => GarminProduct::Venu2PlusAsia,
@@ -12788,11 +13390,15 @@ impl convert::From<u16> for GarminProduct {
             4446 => GarminProduct::HrmFit,
             4472 => GarminProduct::MarqGen2Commander,
             4477 => GarminProduct::LilyAthlete,
+            4525 => GarminProduct::RallyX10,
             4532 => GarminProduct::Fenix8Solar,
             4533 => GarminProduct::Fenix8SolarLarge,
             4534 => GarminProduct::Fenix8Small,
             4536 => GarminProduct::Fenix8,
             4556 => GarminProduct::D2Mach1Pro,
+            4565 => GarminProduct::Fr970,
+            4570 => GarminProduct::Fr570Large,
+            4574 => GarminProduct::Fr570Small,
             4575 => GarminProduct::Enduro3,
             4583 => GarminProduct::InstinctE40mm,
             4584 => GarminProduct::InstinctE45mm,
@@ -12800,14 +13406,42 @@ impl convert::From<u16> for GarminProduct {
             4586 => GarminProduct::Instinct3Amoled45mm,
             4587 => GarminProduct::Instinct3Amoled50mm,
             4588 => GarminProduct::DescentG2,
+            4595 => GarminProduct::Fenix7ProSolarNoWifi,
+            4603 => GarminProduct::VenuX1,
             4606 => GarminProduct::Hrm200,
             4625 => GarminProduct::Vivoactive6,
+            4631 => GarminProduct::Fenix8Pro,
+            4633 => GarminProduct::Edge550,
+            4634 => GarminProduct::Edge850,
+            4643 => GarminProduct::Venu4,
+            4644 => GarminProduct::Venu4s,
             4647 => GarminProduct::ApproachS44,
+            4655 => GarminProduct::EdgeMtb,
             4656 => GarminProduct::ApproachS50,
             4666 => GarminProduct::FenixE,
+            4678 => GarminProduct::InstinctCrossoverAmoled,
+            4745 => GarminProduct::Bounce2,
             4759 => GarminProduct::Instinct3Solar50mm,
             4775 => GarminProduct::Tactix8Amoled,
             4776 => GarminProduct::Tactix8Solar,
+            4814 => GarminProduct::Fr170Music,
+            4815 => GarminProduct::Fr170,
+            4825 => GarminProduct::ApproachJ1,
+            4874 => GarminProduct::ApproachS7243mm,
+            4875 => GarminProduct::ApproachS7247mm,
+            4879 => GarminProduct::D2Mach2,
+            4916 => GarminProduct::Fr702026,
+            4944 => GarminProduct::D2AirX15,
+            4952 => GarminProduct::Fenix9Pro43mm,
+            4953 => GarminProduct::Fenix9Pro47mm,
+            4954 => GarminProduct::Fenix9Pro51mm,
+            4955 => GarminProduct::Fenix9ProSolar47mm,
+            4956 => GarminProduct::Fenix9ProSolar51mm,
+            5019 => GarminProduct::CirqaSmartBand,
+            5056 => GarminProduct::D2Mach2Pro,
+            5133 => GarminProduct::Fenix943mm,
+            5134 => GarminProduct::Fenix9,
+            5169 => GarminProduct::Enduro4,
             10007 => GarminProduct::Sdm4,
             10014 => GarminProduct::EdgeRemote,
             20119 => GarminProduct::TrainingCenter,
@@ -12817,6 +13451,11 @@ impl convert::From<u16> for GarminProduct {
             30045 => GarminProduct::TacxTrainingAppAndroid,
             30046 => GarminProduct::TacxTrainingAppIos,
             30047 => GarminProduct::TacxTrainingAppLegacy,
+            30059 => GarminProduct::TrainingPeaksVirtualIos,
+            30060 => GarminProduct::TrainingPeaksVirtualAndroid,
+            30061 => GarminProduct::TrainingPeaksVirtualWindows,
+            30062 => GarminProduct::TrainingPeaksVirtualMacOs,
+            30063 => GarminProduct::TrainingPeaksVirtualAppleTv,
             65531 => GarminProduct::ConnectiqSimulator,
             65532 => GarminProduct::AndroidAntplusPlugin,
             65534 => GarminProduct::Connect,
@@ -12832,7 +13471,7 @@ impl convert::From<i64> for GarminProduct {
 impl convert::From<&str> for GarminProduct {
     fn from(value: &str) -> Self {
         match value {
-            "approach_g12_asia" => GarminProduct::ApproachG12Asia,
+            "hrm1" => GarminProduct::Hrm1,
             "axh01" => GarminProduct::Axh01,
             "axb01" => GarminProduct::Axb01,
             "axb02" => GarminProduct::Axb02,
@@ -12982,7 +13621,6 @@ impl convert::From<&str> for GarminProduct {
             "hrm4_run" => GarminProduct::Hrm4Run,
             "epix_japan" => GarminProduct::EpixJapan,
             "vivo_active_hr" => GarminProduct::VivoActiveHr,
-            "approach_g12" => GarminProduct::ApproachG12,
             "vivo_smart_gps_hr" => GarminProduct::VivoSmartGpsHr,
             "vivo_smart_hr" => GarminProduct::VivoSmartHr,
             "vivo_smart_hr_asia" => GarminProduct::VivoSmartHrAsia,
@@ -13190,6 +13828,7 @@ impl convert::From<&str> for GarminProduct {
             "fenix7s_apac" => GarminProduct::Fenix7sApac,
             "fenix7_apac" => GarminProduct::Fenix7Apac,
             "fenix7x_apac" => GarminProduct::Fenix7xApac,
+            "approach_g12" => GarminProduct::ApproachG12,
             "descent_mk2s_asia" => GarminProduct::DescentMk2sAsia,
             "approach_s42" => GarminProduct::ApproachS42,
             "epix_gen2" => GarminProduct::EpixGen2,
@@ -13204,6 +13843,7 @@ impl convert::From<&str> for GarminProduct {
             "fr255_small_music" => GarminProduct::Fr255SmallMusic,
             "fr255" => GarminProduct::Fr255,
             "fr255_small" => GarminProduct::Fr255Small,
+            "approach_g12_asia" => GarminProduct::ApproachG12Asia,
             "approach_s42_asia" => GarminProduct::ApproachS42Asia,
             "descent_g1" => GarminProduct::DescentG1,
             "venu2_plus_asia" => GarminProduct::Venu2PlusAsia,
@@ -13261,11 +13901,15 @@ impl convert::From<&str> for GarminProduct {
             "hrm_fit" => GarminProduct::HrmFit,
             "marq_gen2_commander" => GarminProduct::MarqGen2Commander,
             "lily_athlete" => GarminProduct::LilyAthlete,
+            "rally_x10" => GarminProduct::RallyX10,
             "fenix8_solar" => GarminProduct::Fenix8Solar,
             "fenix8_solar_large" => GarminProduct::Fenix8SolarLarge,
             "fenix8_small" => GarminProduct::Fenix8Small,
             "fenix8" => GarminProduct::Fenix8,
             "d2_mach1_pro" => GarminProduct::D2Mach1Pro,
+            "fr970" => GarminProduct::Fr970,
+            "fr570_large" => GarminProduct::Fr570Large,
+            "fr570_small" => GarminProduct::Fr570Small,
             "enduro3" => GarminProduct::Enduro3,
             "instinctE_40mm" => GarminProduct::InstinctE40mm,
             "instinctE_45mm" => GarminProduct::InstinctE45mm,
@@ -13273,14 +13917,42 @@ impl convert::From<&str> for GarminProduct {
             "instinct3_amoled_45mm" => GarminProduct::Instinct3Amoled45mm,
             "instinct3_amoled_50mm" => GarminProduct::Instinct3Amoled50mm,
             "descent_g2" => GarminProduct::DescentG2,
+            "fenix7_pro_solar_no_wifi" => GarminProduct::Fenix7ProSolarNoWifi,
+            "venu_x1" => GarminProduct::VenuX1,
             "hrm_200" => GarminProduct::Hrm200,
             "vivoactive6" => GarminProduct::Vivoactive6,
+            "fenix8_pro" => GarminProduct::Fenix8Pro,
+            "edge_550" => GarminProduct::Edge550,
+            "edge_850" => GarminProduct::Edge850,
+            "venu4" => GarminProduct::Venu4,
+            "venu4s" => GarminProduct::Venu4s,
             "approachS44" => GarminProduct::ApproachS44,
+            "edge_mtb" => GarminProduct::EdgeMtb,
             "approachS50" => GarminProduct::ApproachS50,
             "fenix_e" => GarminProduct::FenixE,
+            "instinct_crossover_amoled" => GarminProduct::InstinctCrossoverAmoled,
+            "bounce2" => GarminProduct::Bounce2,
             "instinct3_solar_50mm" => GarminProduct::Instinct3Solar50mm,
             "tactix8_amoled" => GarminProduct::Tactix8Amoled,
             "tactix8_solar" => GarminProduct::Tactix8Solar,
+            "fr170_music" => GarminProduct::Fr170Music,
+            "fr170" => GarminProduct::Fr170,
+            "approach_j1" => GarminProduct::ApproachJ1,
+            "approach_s72_43mm" => GarminProduct::ApproachS7243mm,
+            "approach_s72_47mm" => GarminProduct::ApproachS7247mm,
+            "d2_mach2" => GarminProduct::D2Mach2,
+            "fr70_2026" => GarminProduct::Fr702026,
+            "d2_air_x15" => GarminProduct::D2AirX15,
+            "fenix9_pro_43mm" => GarminProduct::Fenix9Pro43mm,
+            "fenix9_pro_47mm" => GarminProduct::Fenix9Pro47mm,
+            "fenix9_pro_51mm" => GarminProduct::Fenix9Pro51mm,
+            "fenix9_pro_solar_47mm" => GarminProduct::Fenix9ProSolar47mm,
+            "fenix9_pro_solar_51mm" => GarminProduct::Fenix9ProSolar51mm,
+            "cirqa_smart_band" => GarminProduct::CirqaSmartBand,
+            "d2_mach2_pro" => GarminProduct::D2Mach2Pro,
+            "fenix9_43mm" => GarminProduct::Fenix943mm,
+            "fenix9" => GarminProduct::Fenix9,
+            "enduro4" => GarminProduct::Enduro4,
             "sdm4" => GarminProduct::Sdm4,
             "edge_remote" => GarminProduct::EdgeRemote,
             "training_center" => GarminProduct::TrainingCenter,
@@ -13290,6 +13962,11 @@ impl convert::From<&str> for GarminProduct {
             "tacx_training_app_android" => GarminProduct::TacxTrainingAppAndroid,
             "tacx_training_app_ios" => GarminProduct::TacxTrainingAppIos,
             "tacx_training_app_legacy" => GarminProduct::TacxTrainingAppLegacy,
+            "training_peaks_virtual_ios" => GarminProduct::TrainingPeaksVirtualIos,
+            "training_peaks_virtual_android" => GarminProduct::TrainingPeaksVirtualAndroid,
+            "training_peaks_virtual_windows" => GarminProduct::TrainingPeaksVirtualWindows,
+            "training_peaks_virtual_mac_os" => GarminProduct::TrainingPeaksVirtualMacOs,
+            "training_peaks_virtual_apple_tv" => GarminProduct::TrainingPeaksVirtualAppleTv,
             "connectiq_simulator" => GarminProduct::ConnectiqSimulator,
             "android_antplus_plugin" => GarminProduct::AndroidAntplusPlugin,
             "connect" => GarminProduct::Connect,
@@ -14458,6 +15135,7 @@ pub enum ActivityType {
     Swimming,
     Walking,
     Sedentary,
+    WheelchairPushing,
     #[doc = "All is for goals only to include all sports."]
     All,
     UnknownVariant(u8),
@@ -14466,7 +15144,7 @@ impl ActivityType {
     pub fn is_named_variant(value: i64) -> bool {
         matches!(
             value,
-            0i64 | 1i64 | 2i64 | 3i64 | 4i64 | 5i64 | 6i64 | 8i64 | 254i64
+            0i64 | 1i64 | 2i64 | 3i64 | 4i64 | 5i64 | 6i64 | 8i64 | 13i64 | 254i64
         )
     }
     pub fn as_u8(self) -> u8 {
@@ -14479,6 +15157,7 @@ impl ActivityType {
             ActivityType::Swimming => 5,
             ActivityType::Walking => 6,
             ActivityType::Sedentary => 8,
+            ActivityType::WheelchairPushing => 13,
             ActivityType::All => 254,
             ActivityType::UnknownVariant(value) => value,
         }
@@ -14498,6 +15177,7 @@ impl fmt::Display for ActivityType {
             ActivityType::Swimming => write!(f, "swimming"),
             ActivityType::Walking => write!(f, "walking"),
             ActivityType::Sedentary => write!(f, "sedentary"),
+            ActivityType::WheelchairPushing => write!(f, "wheelchair_pushing"),
             ActivityType::All => write!(f, "all"),
             ActivityType::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
         }
@@ -14514,6 +15194,7 @@ impl convert::From<u8> for ActivityType {
             5 => ActivityType::Swimming,
             6 => ActivityType::Walking,
             8 => ActivityType::Sedentary,
+            13 => ActivityType::WheelchairPushing,
             254 => ActivityType::All,
             _ => ActivityType::UnknownVariant(value),
         }
@@ -14535,6 +15216,7 @@ impl convert::From<&str> for ActivityType {
             "swimming" => ActivityType::Swimming,
             "walking" => ActivityType::Walking,
             "sedentary" => ActivityType::Sedentary,
+            "wheelchair_pushing" => ActivityType::WheelchairPushing,
             "all" => ActivityType::All,
             &_ => ActivityType::UnknownVariant(0),
         }
@@ -36583,6 +37265,2591 @@ impl Serialize for GasConsumptionRateType {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum ClimbGradingScale {
+    Yds,
+    Uiaa,
+    French,
+    BritishAdjectival,
+    BritishTechnical,
+    Ewbank,
+    Brazilian,
+    Saxon,
+    Vermin,
+    Font,
+    Dankyu,
+    #[doc = "YDS Plus Minus Grading Scale"]
+    YdsPm,
+    UnknownVariant(u8),
+}
+impl ClimbGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=11i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            ClimbGradingScale::Yds => 0,
+            ClimbGradingScale::Uiaa => 1,
+            ClimbGradingScale::French => 2,
+            ClimbGradingScale::BritishAdjectival => 3,
+            ClimbGradingScale::BritishTechnical => 4,
+            ClimbGradingScale::Ewbank => 5,
+            ClimbGradingScale::Brazilian => 6,
+            ClimbGradingScale::Saxon => 7,
+            ClimbGradingScale::Vermin => 8,
+            ClimbGradingScale::Font => 9,
+            ClimbGradingScale::Dankyu => 10,
+            ClimbGradingScale::YdsPm => 11,
+            ClimbGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for ClimbGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            ClimbGradingScale::Yds => write!(f, "yds"),
+            ClimbGradingScale::Uiaa => write!(f, "uiaa"),
+            ClimbGradingScale::French => write!(f, "french"),
+            ClimbGradingScale::BritishAdjectival => write!(f, "british_adjectival"),
+            ClimbGradingScale::BritishTechnical => write!(f, "british_technical"),
+            ClimbGradingScale::Ewbank => write!(f, "ewbank"),
+            ClimbGradingScale::Brazilian => write!(f, "brazilian"),
+            ClimbGradingScale::Saxon => write!(f, "saxon"),
+            ClimbGradingScale::Vermin => write!(f, "vermin"),
+            ClimbGradingScale::Font => write!(f, "font"),
+            ClimbGradingScale::Dankyu => write!(f, "dankyu"),
+            ClimbGradingScale::YdsPm => write!(f, "yds_pm"),
+            ClimbGradingScale::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for ClimbGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => ClimbGradingScale::Yds,
+            1 => ClimbGradingScale::Uiaa,
+            2 => ClimbGradingScale::French,
+            3 => ClimbGradingScale::BritishAdjectival,
+            4 => ClimbGradingScale::BritishTechnical,
+            5 => ClimbGradingScale::Ewbank,
+            6 => ClimbGradingScale::Brazilian,
+            7 => ClimbGradingScale::Saxon,
+            8 => ClimbGradingScale::Vermin,
+            9 => ClimbGradingScale::Font,
+            10 => ClimbGradingScale::Dankyu,
+            11 => ClimbGradingScale::YdsPm,
+            _ => ClimbGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for ClimbGradingScale {
+    fn from(value: i64) -> Self {
+        ClimbGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for ClimbGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "yds" => ClimbGradingScale::Yds,
+            "uiaa" => ClimbGradingScale::Uiaa,
+            "french" => ClimbGradingScale::French,
+            "british_adjectival" => ClimbGradingScale::BritishAdjectival,
+            "british_technical" => ClimbGradingScale::BritishTechnical,
+            "ewbank" => ClimbGradingScale::Ewbank,
+            "brazilian" => ClimbGradingScale::Brazilian,
+            "saxon" => ClimbGradingScale::Saxon,
+            "vermin" => ClimbGradingScale::Vermin,
+            "font" => ClimbGradingScale::Font,
+            "dankyu" => ClimbGradingScale::Dankyu,
+            "yds_pm" => ClimbGradingScale::YdsPm,
+            &_ => ClimbGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for ClimbGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum YdsGradingScale {
+    #[doc = "5.1"]
+    Name51,
+    #[doc = "5.2"]
+    Name52,
+    #[doc = "5.3"]
+    Name53,
+    #[doc = "5.4"]
+    Name54,
+    #[doc = "5.5"]
+    Name55,
+    #[doc = "5.6"]
+    Name56,
+    #[doc = "5.7"]
+    Name57,
+    #[doc = "5.8"]
+    Name58,
+    #[doc = "5.9"]
+    Name59,
+    #[doc = "5.1"]
+    Name510,
+    #[doc = "5.10a"]
+    Name510a,
+    #[doc = "5.10b"]
+    Name510b,
+    #[doc = "5.10c"]
+    Name510c,
+    #[doc = "5.10d"]
+    Name510d,
+    #[doc = "5.11"]
+    Name511,
+    #[doc = "5.11a"]
+    Name511a,
+    #[doc = "5.11b"]
+    Name511b,
+    #[doc = "5.11c"]
+    Name511c,
+    #[doc = "5.11d"]
+    Name511d,
+    #[doc = "5.12"]
+    Name512,
+    #[doc = "5.12a"]
+    Name512a,
+    #[doc = "5.12b"]
+    Name512b,
+    #[doc = "5.12c"]
+    Name512c,
+    #[doc = "5.12d"]
+    Name512d,
+    #[doc = "5.13"]
+    Name513,
+    #[doc = "5.13a"]
+    Name513a,
+    #[doc = "5.13b"]
+    Name513b,
+    #[doc = "5.13c"]
+    Name513c,
+    #[doc = "5.13d"]
+    Name513d,
+    #[doc = "5.14"]
+    Name514,
+    #[doc = "5.14a"]
+    Name514a,
+    #[doc = "5.14b"]
+    Name514b,
+    #[doc = "5.14c"]
+    Name514c,
+    #[doc = "5.14d"]
+    Name514d,
+    #[doc = "5.15"]
+    Name515,
+    #[doc = "5.15a"]
+    Name515a,
+    #[doc = "5.15b"]
+    Name515b,
+    #[doc = "5.15c"]
+    Name515c,
+    #[doc = "5.15d"]
+    Name515d,
+    #[doc = "5.1-"]
+    Name51Minus,
+    #[doc = "5.1+"]
+    Name51Plus,
+    #[doc = "5.2-"]
+    Name52Minus,
+    #[doc = "5.2+"]
+    Name52Plus,
+    #[doc = "5.3-"]
+    Name53Minus,
+    #[doc = "5.3+"]
+    Name53Plus,
+    #[doc = "5.4-"]
+    Name54Minus,
+    #[doc = "5.4+"]
+    Name54Plus,
+    #[doc = "5.5-"]
+    Name55Minus,
+    #[doc = "5.5+"]
+    Name55Plus,
+    #[doc = "5.6-"]
+    Name56Minus,
+    #[doc = "5.6+"]
+    Name56Plus,
+    #[doc = "5.7-"]
+    Name57Minus,
+    #[doc = "5.7+"]
+    Name57Plus,
+    #[doc = "5.8-"]
+    Name58Minus,
+    #[doc = "5.8+"]
+    Name58Plus,
+    #[doc = "5.9-"]
+    Name59Minus,
+    #[doc = "5.9+"]
+    Name59Plus,
+    #[doc = "5.10-"]
+    Name510Minus,
+    #[doc = "5.10+"]
+    Name510Plus,
+    #[doc = "5.11-"]
+    Name511Minus,
+    #[doc = "5.11+"]
+    Name511Plus,
+    #[doc = "5.12-"]
+    Name512Minus,
+    #[doc = "5.12+"]
+    Name512Plus,
+    #[doc = "5.13-"]
+    Name513Minus,
+    #[doc = "5.13+"]
+    Name513Plus,
+    #[doc = "5.14-"]
+    Name514Minus,
+    #[doc = "5.14+"]
+    Name514Plus,
+    #[doc = "5.15-"]
+    Name515Minus,
+    #[doc = "5.15+"]
+    Name515Plus,
+    UnknownVariant(u8),
+}
+impl YdsGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=68i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            YdsGradingScale::Name51 => 0,
+            YdsGradingScale::Name52 => 1,
+            YdsGradingScale::Name53 => 2,
+            YdsGradingScale::Name54 => 3,
+            YdsGradingScale::Name55 => 4,
+            YdsGradingScale::Name56 => 5,
+            YdsGradingScale::Name57 => 6,
+            YdsGradingScale::Name58 => 7,
+            YdsGradingScale::Name59 => 8,
+            YdsGradingScale::Name510 => 9,
+            YdsGradingScale::Name510a => 10,
+            YdsGradingScale::Name510b => 11,
+            YdsGradingScale::Name510c => 12,
+            YdsGradingScale::Name510d => 13,
+            YdsGradingScale::Name511 => 14,
+            YdsGradingScale::Name511a => 15,
+            YdsGradingScale::Name511b => 16,
+            YdsGradingScale::Name511c => 17,
+            YdsGradingScale::Name511d => 18,
+            YdsGradingScale::Name512 => 19,
+            YdsGradingScale::Name512a => 20,
+            YdsGradingScale::Name512b => 21,
+            YdsGradingScale::Name512c => 22,
+            YdsGradingScale::Name512d => 23,
+            YdsGradingScale::Name513 => 24,
+            YdsGradingScale::Name513a => 25,
+            YdsGradingScale::Name513b => 26,
+            YdsGradingScale::Name513c => 27,
+            YdsGradingScale::Name513d => 28,
+            YdsGradingScale::Name514 => 29,
+            YdsGradingScale::Name514a => 30,
+            YdsGradingScale::Name514b => 31,
+            YdsGradingScale::Name514c => 32,
+            YdsGradingScale::Name514d => 33,
+            YdsGradingScale::Name515 => 34,
+            YdsGradingScale::Name515a => 35,
+            YdsGradingScale::Name515b => 36,
+            YdsGradingScale::Name515c => 37,
+            YdsGradingScale::Name515d => 38,
+            YdsGradingScale::Name51Minus => 39,
+            YdsGradingScale::Name51Plus => 40,
+            YdsGradingScale::Name52Minus => 41,
+            YdsGradingScale::Name52Plus => 42,
+            YdsGradingScale::Name53Minus => 43,
+            YdsGradingScale::Name53Plus => 44,
+            YdsGradingScale::Name54Minus => 45,
+            YdsGradingScale::Name54Plus => 46,
+            YdsGradingScale::Name55Minus => 47,
+            YdsGradingScale::Name55Plus => 48,
+            YdsGradingScale::Name56Minus => 49,
+            YdsGradingScale::Name56Plus => 50,
+            YdsGradingScale::Name57Minus => 51,
+            YdsGradingScale::Name57Plus => 52,
+            YdsGradingScale::Name58Minus => 53,
+            YdsGradingScale::Name58Plus => 54,
+            YdsGradingScale::Name59Minus => 55,
+            YdsGradingScale::Name59Plus => 56,
+            YdsGradingScale::Name510Minus => 57,
+            YdsGradingScale::Name510Plus => 58,
+            YdsGradingScale::Name511Minus => 59,
+            YdsGradingScale::Name511Plus => 60,
+            YdsGradingScale::Name512Minus => 61,
+            YdsGradingScale::Name512Plus => 62,
+            YdsGradingScale::Name513Minus => 63,
+            YdsGradingScale::Name513Plus => 64,
+            YdsGradingScale::Name514Minus => 65,
+            YdsGradingScale::Name514Plus => 66,
+            YdsGradingScale::Name515Minus => 67,
+            YdsGradingScale::Name515Plus => 68,
+            YdsGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for YdsGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            YdsGradingScale::Name51 => write!(f, "5_1"),
+            YdsGradingScale::Name52 => write!(f, "5_2"),
+            YdsGradingScale::Name53 => write!(f, "5_3"),
+            YdsGradingScale::Name54 => write!(f, "5_4"),
+            YdsGradingScale::Name55 => write!(f, "5_5"),
+            YdsGradingScale::Name56 => write!(f, "5_6"),
+            YdsGradingScale::Name57 => write!(f, "5_7"),
+            YdsGradingScale::Name58 => write!(f, "5_8"),
+            YdsGradingScale::Name59 => write!(f, "5_9"),
+            YdsGradingScale::Name510 => write!(f, "5_10"),
+            YdsGradingScale::Name510a => write!(f, "5_10a"),
+            YdsGradingScale::Name510b => write!(f, "5_10b"),
+            YdsGradingScale::Name510c => write!(f, "5_10c"),
+            YdsGradingScale::Name510d => write!(f, "5_10d"),
+            YdsGradingScale::Name511 => write!(f, "5_11"),
+            YdsGradingScale::Name511a => write!(f, "5_11a"),
+            YdsGradingScale::Name511b => write!(f, "5_11b"),
+            YdsGradingScale::Name511c => write!(f, "5_11c"),
+            YdsGradingScale::Name511d => write!(f, "5_11d"),
+            YdsGradingScale::Name512 => write!(f, "5_12"),
+            YdsGradingScale::Name512a => write!(f, "5_12a"),
+            YdsGradingScale::Name512b => write!(f, "5_12b"),
+            YdsGradingScale::Name512c => write!(f, "5_12c"),
+            YdsGradingScale::Name512d => write!(f, "5_12d"),
+            YdsGradingScale::Name513 => write!(f, "5_13"),
+            YdsGradingScale::Name513a => write!(f, "5_13a"),
+            YdsGradingScale::Name513b => write!(f, "5_13b"),
+            YdsGradingScale::Name513c => write!(f, "5_13c"),
+            YdsGradingScale::Name513d => write!(f, "5_13d"),
+            YdsGradingScale::Name514 => write!(f, "5_14"),
+            YdsGradingScale::Name514a => write!(f, "5_14a"),
+            YdsGradingScale::Name514b => write!(f, "5_14b"),
+            YdsGradingScale::Name514c => write!(f, "5_14c"),
+            YdsGradingScale::Name514d => write!(f, "5_14d"),
+            YdsGradingScale::Name515 => write!(f, "5_15"),
+            YdsGradingScale::Name515a => write!(f, "5_15a"),
+            YdsGradingScale::Name515b => write!(f, "5_15b"),
+            YdsGradingScale::Name515c => write!(f, "5_15c"),
+            YdsGradingScale::Name515d => write!(f, "5_15d"),
+            YdsGradingScale::Name51Minus => write!(f, "5_1_minus"),
+            YdsGradingScale::Name51Plus => write!(f, "5_1_plus"),
+            YdsGradingScale::Name52Minus => write!(f, "5_2_minus"),
+            YdsGradingScale::Name52Plus => write!(f, "5_2_plus"),
+            YdsGradingScale::Name53Minus => write!(f, "5_3_minus"),
+            YdsGradingScale::Name53Plus => write!(f, "5_3_plus"),
+            YdsGradingScale::Name54Minus => write!(f, "5_4_minus"),
+            YdsGradingScale::Name54Plus => write!(f, "5_4_plus"),
+            YdsGradingScale::Name55Minus => write!(f, "5_5_minus"),
+            YdsGradingScale::Name55Plus => write!(f, "5_5_plus"),
+            YdsGradingScale::Name56Minus => write!(f, "5_6_minus"),
+            YdsGradingScale::Name56Plus => write!(f, "5_6_plus"),
+            YdsGradingScale::Name57Minus => write!(f, "5_7_minus"),
+            YdsGradingScale::Name57Plus => write!(f, "5_7_plus"),
+            YdsGradingScale::Name58Minus => write!(f, "5_8_minus"),
+            YdsGradingScale::Name58Plus => write!(f, "5_8_plus"),
+            YdsGradingScale::Name59Minus => write!(f, "5_9_minus"),
+            YdsGradingScale::Name59Plus => write!(f, "5_9_plus"),
+            YdsGradingScale::Name510Minus => write!(f, "5_10_minus"),
+            YdsGradingScale::Name510Plus => write!(f, "5_10_plus"),
+            YdsGradingScale::Name511Minus => write!(f, "5_11_minus"),
+            YdsGradingScale::Name511Plus => write!(f, "5_11_plus"),
+            YdsGradingScale::Name512Minus => write!(f, "5_12_minus"),
+            YdsGradingScale::Name512Plus => write!(f, "5_12_plus"),
+            YdsGradingScale::Name513Minus => write!(f, "5_13_minus"),
+            YdsGradingScale::Name513Plus => write!(f, "5_13_plus"),
+            YdsGradingScale::Name514Minus => write!(f, "5_14_minus"),
+            YdsGradingScale::Name514Plus => write!(f, "5_14_plus"),
+            YdsGradingScale::Name515Minus => write!(f, "5_15_minus"),
+            YdsGradingScale::Name515Plus => write!(f, "5_15_plus"),
+            YdsGradingScale::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for YdsGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => YdsGradingScale::Name51,
+            1 => YdsGradingScale::Name52,
+            2 => YdsGradingScale::Name53,
+            3 => YdsGradingScale::Name54,
+            4 => YdsGradingScale::Name55,
+            5 => YdsGradingScale::Name56,
+            6 => YdsGradingScale::Name57,
+            7 => YdsGradingScale::Name58,
+            8 => YdsGradingScale::Name59,
+            9 => YdsGradingScale::Name510,
+            10 => YdsGradingScale::Name510a,
+            11 => YdsGradingScale::Name510b,
+            12 => YdsGradingScale::Name510c,
+            13 => YdsGradingScale::Name510d,
+            14 => YdsGradingScale::Name511,
+            15 => YdsGradingScale::Name511a,
+            16 => YdsGradingScale::Name511b,
+            17 => YdsGradingScale::Name511c,
+            18 => YdsGradingScale::Name511d,
+            19 => YdsGradingScale::Name512,
+            20 => YdsGradingScale::Name512a,
+            21 => YdsGradingScale::Name512b,
+            22 => YdsGradingScale::Name512c,
+            23 => YdsGradingScale::Name512d,
+            24 => YdsGradingScale::Name513,
+            25 => YdsGradingScale::Name513a,
+            26 => YdsGradingScale::Name513b,
+            27 => YdsGradingScale::Name513c,
+            28 => YdsGradingScale::Name513d,
+            29 => YdsGradingScale::Name514,
+            30 => YdsGradingScale::Name514a,
+            31 => YdsGradingScale::Name514b,
+            32 => YdsGradingScale::Name514c,
+            33 => YdsGradingScale::Name514d,
+            34 => YdsGradingScale::Name515,
+            35 => YdsGradingScale::Name515a,
+            36 => YdsGradingScale::Name515b,
+            37 => YdsGradingScale::Name515c,
+            38 => YdsGradingScale::Name515d,
+            39 => YdsGradingScale::Name51Minus,
+            40 => YdsGradingScale::Name51Plus,
+            41 => YdsGradingScale::Name52Minus,
+            42 => YdsGradingScale::Name52Plus,
+            43 => YdsGradingScale::Name53Minus,
+            44 => YdsGradingScale::Name53Plus,
+            45 => YdsGradingScale::Name54Minus,
+            46 => YdsGradingScale::Name54Plus,
+            47 => YdsGradingScale::Name55Minus,
+            48 => YdsGradingScale::Name55Plus,
+            49 => YdsGradingScale::Name56Minus,
+            50 => YdsGradingScale::Name56Plus,
+            51 => YdsGradingScale::Name57Minus,
+            52 => YdsGradingScale::Name57Plus,
+            53 => YdsGradingScale::Name58Minus,
+            54 => YdsGradingScale::Name58Plus,
+            55 => YdsGradingScale::Name59Minus,
+            56 => YdsGradingScale::Name59Plus,
+            57 => YdsGradingScale::Name510Minus,
+            58 => YdsGradingScale::Name510Plus,
+            59 => YdsGradingScale::Name511Minus,
+            60 => YdsGradingScale::Name511Plus,
+            61 => YdsGradingScale::Name512Minus,
+            62 => YdsGradingScale::Name512Plus,
+            63 => YdsGradingScale::Name513Minus,
+            64 => YdsGradingScale::Name513Plus,
+            65 => YdsGradingScale::Name514Minus,
+            66 => YdsGradingScale::Name514Plus,
+            67 => YdsGradingScale::Name515Minus,
+            68 => YdsGradingScale::Name515Plus,
+            _ => YdsGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for YdsGradingScale {
+    fn from(value: i64) -> Self {
+        YdsGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for YdsGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "5_1" => YdsGradingScale::Name51,
+            "5_2" => YdsGradingScale::Name52,
+            "5_3" => YdsGradingScale::Name53,
+            "5_4" => YdsGradingScale::Name54,
+            "5_5" => YdsGradingScale::Name55,
+            "5_6" => YdsGradingScale::Name56,
+            "5_7" => YdsGradingScale::Name57,
+            "5_8" => YdsGradingScale::Name58,
+            "5_9" => YdsGradingScale::Name59,
+            "5_10" => YdsGradingScale::Name510,
+            "5_10a" => YdsGradingScale::Name510a,
+            "5_10b" => YdsGradingScale::Name510b,
+            "5_10c" => YdsGradingScale::Name510c,
+            "5_10d" => YdsGradingScale::Name510d,
+            "5_11" => YdsGradingScale::Name511,
+            "5_11a" => YdsGradingScale::Name511a,
+            "5_11b" => YdsGradingScale::Name511b,
+            "5_11c" => YdsGradingScale::Name511c,
+            "5_11d" => YdsGradingScale::Name511d,
+            "5_12" => YdsGradingScale::Name512,
+            "5_12a" => YdsGradingScale::Name512a,
+            "5_12b" => YdsGradingScale::Name512b,
+            "5_12c" => YdsGradingScale::Name512c,
+            "5_12d" => YdsGradingScale::Name512d,
+            "5_13" => YdsGradingScale::Name513,
+            "5_13a" => YdsGradingScale::Name513a,
+            "5_13b" => YdsGradingScale::Name513b,
+            "5_13c" => YdsGradingScale::Name513c,
+            "5_13d" => YdsGradingScale::Name513d,
+            "5_14" => YdsGradingScale::Name514,
+            "5_14a" => YdsGradingScale::Name514a,
+            "5_14b" => YdsGradingScale::Name514b,
+            "5_14c" => YdsGradingScale::Name514c,
+            "5_14d" => YdsGradingScale::Name514d,
+            "5_15" => YdsGradingScale::Name515,
+            "5_15a" => YdsGradingScale::Name515a,
+            "5_15b" => YdsGradingScale::Name515b,
+            "5_15c" => YdsGradingScale::Name515c,
+            "5_15d" => YdsGradingScale::Name515d,
+            "5_1_minus" => YdsGradingScale::Name51Minus,
+            "5_1_plus" => YdsGradingScale::Name51Plus,
+            "5_2_minus" => YdsGradingScale::Name52Minus,
+            "5_2_plus" => YdsGradingScale::Name52Plus,
+            "5_3_minus" => YdsGradingScale::Name53Minus,
+            "5_3_plus" => YdsGradingScale::Name53Plus,
+            "5_4_minus" => YdsGradingScale::Name54Minus,
+            "5_4_plus" => YdsGradingScale::Name54Plus,
+            "5_5_minus" => YdsGradingScale::Name55Minus,
+            "5_5_plus" => YdsGradingScale::Name55Plus,
+            "5_6_minus" => YdsGradingScale::Name56Minus,
+            "5_6_plus" => YdsGradingScale::Name56Plus,
+            "5_7_minus" => YdsGradingScale::Name57Minus,
+            "5_7_plus" => YdsGradingScale::Name57Plus,
+            "5_8_minus" => YdsGradingScale::Name58Minus,
+            "5_8_plus" => YdsGradingScale::Name58Plus,
+            "5_9_minus" => YdsGradingScale::Name59Minus,
+            "5_9_plus" => YdsGradingScale::Name59Plus,
+            "5_10_minus" => YdsGradingScale::Name510Minus,
+            "5_10_plus" => YdsGradingScale::Name510Plus,
+            "5_11_minus" => YdsGradingScale::Name511Minus,
+            "5_11_plus" => YdsGradingScale::Name511Plus,
+            "5_12_minus" => YdsGradingScale::Name512Minus,
+            "5_12_plus" => YdsGradingScale::Name512Plus,
+            "5_13_minus" => YdsGradingScale::Name513Minus,
+            "5_13_plus" => YdsGradingScale::Name513Plus,
+            "5_14_minus" => YdsGradingScale::Name514Minus,
+            "5_14_plus" => YdsGradingScale::Name514Plus,
+            "5_15_minus" => YdsGradingScale::Name515Minus,
+            "5_15_plus" => YdsGradingScale::Name515Plus,
+            &_ => YdsGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for YdsGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum UiaaGradingScale {
+    #[doc = "I"]
+    I,
+    #[doc = "II"]
+    II,
+    #[doc = "III"]
+    III,
+    #[doc = "IV-"]
+    IVMinus,
+    #[doc = "IV"]
+    IV,
+    #[doc = "IV+"]
+    IVPlus,
+    #[doc = "V-"]
+    VMinus,
+    #[doc = "V"]
+    V,
+    #[doc = "V+"]
+    VPlus,
+    #[doc = "VI-"]
+    VIMinus,
+    #[doc = "VI"]
+    VI,
+    #[doc = "VI+"]
+    VIPlus,
+    #[doc = "VII-"]
+    VIIMinus,
+    #[doc = "VII"]
+    VII,
+    #[doc = "VII+"]
+    VIIPlus,
+    #[doc = "VIII-"]
+    VIIIMinus,
+    #[doc = "VIII"]
+    VIII,
+    #[doc = "VIII+"]
+    VIIIPlus,
+    #[doc = "IX-"]
+    IXMinus,
+    #[doc = "IX"]
+    IX,
+    #[doc = "IX+"]
+    IXPlus,
+    #[doc = "X-"]
+    XMinus,
+    #[doc = "X"]
+    X,
+    #[doc = "X+"]
+    XPlus,
+    #[doc = "XI-"]
+    XIMinus,
+    #[doc = "XI"]
+    XI,
+    #[doc = "XI+"]
+    XIPlus,
+    #[doc = "XII-"]
+    XIIMinus,
+    UnknownVariant(u8),
+}
+impl UiaaGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=27i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            UiaaGradingScale::I => 0,
+            UiaaGradingScale::II => 1,
+            UiaaGradingScale::III => 2,
+            UiaaGradingScale::IVMinus => 3,
+            UiaaGradingScale::IV => 4,
+            UiaaGradingScale::IVPlus => 5,
+            UiaaGradingScale::VMinus => 6,
+            UiaaGradingScale::V => 7,
+            UiaaGradingScale::VPlus => 8,
+            UiaaGradingScale::VIMinus => 9,
+            UiaaGradingScale::VI => 10,
+            UiaaGradingScale::VIPlus => 11,
+            UiaaGradingScale::VIIMinus => 12,
+            UiaaGradingScale::VII => 13,
+            UiaaGradingScale::VIIPlus => 14,
+            UiaaGradingScale::VIIIMinus => 15,
+            UiaaGradingScale::VIII => 16,
+            UiaaGradingScale::VIIIPlus => 17,
+            UiaaGradingScale::IXMinus => 18,
+            UiaaGradingScale::IX => 19,
+            UiaaGradingScale::IXPlus => 20,
+            UiaaGradingScale::XMinus => 21,
+            UiaaGradingScale::X => 22,
+            UiaaGradingScale::XPlus => 23,
+            UiaaGradingScale::XIMinus => 24,
+            UiaaGradingScale::XI => 25,
+            UiaaGradingScale::XIPlus => 26,
+            UiaaGradingScale::XIIMinus => 27,
+            UiaaGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for UiaaGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            UiaaGradingScale::I => write!(f, "I"),
+            UiaaGradingScale::II => write!(f, "II"),
+            UiaaGradingScale::III => write!(f, "III"),
+            UiaaGradingScale::IVMinus => write!(f, "IV_minus"),
+            UiaaGradingScale::IV => write!(f, "IV"),
+            UiaaGradingScale::IVPlus => write!(f, "IV_plus"),
+            UiaaGradingScale::VMinus => write!(f, "V_minus"),
+            UiaaGradingScale::V => write!(f, "V"),
+            UiaaGradingScale::VPlus => write!(f, "V_plus"),
+            UiaaGradingScale::VIMinus => write!(f, "VI_minus"),
+            UiaaGradingScale::VI => write!(f, "VI"),
+            UiaaGradingScale::VIPlus => write!(f, "VI_plus"),
+            UiaaGradingScale::VIIMinus => write!(f, "VII_minus"),
+            UiaaGradingScale::VII => write!(f, "VII"),
+            UiaaGradingScale::VIIPlus => write!(f, "VII_plus"),
+            UiaaGradingScale::VIIIMinus => write!(f, "VIII_minus"),
+            UiaaGradingScale::VIII => write!(f, "VIII"),
+            UiaaGradingScale::VIIIPlus => write!(f, "VIII_plus"),
+            UiaaGradingScale::IXMinus => write!(f, "IX_minus"),
+            UiaaGradingScale::IX => write!(f, "IX"),
+            UiaaGradingScale::IXPlus => write!(f, "IX_plus"),
+            UiaaGradingScale::XMinus => write!(f, "X_minus"),
+            UiaaGradingScale::X => write!(f, "X"),
+            UiaaGradingScale::XPlus => write!(f, "X_plus"),
+            UiaaGradingScale::XIMinus => write!(f, "XI_minus"),
+            UiaaGradingScale::XI => write!(f, "XI"),
+            UiaaGradingScale::XIPlus => write!(f, "XI_plus"),
+            UiaaGradingScale::XIIMinus => write!(f, "XII_minus"),
+            UiaaGradingScale::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for UiaaGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => UiaaGradingScale::I,
+            1 => UiaaGradingScale::II,
+            2 => UiaaGradingScale::III,
+            3 => UiaaGradingScale::IVMinus,
+            4 => UiaaGradingScale::IV,
+            5 => UiaaGradingScale::IVPlus,
+            6 => UiaaGradingScale::VMinus,
+            7 => UiaaGradingScale::V,
+            8 => UiaaGradingScale::VPlus,
+            9 => UiaaGradingScale::VIMinus,
+            10 => UiaaGradingScale::VI,
+            11 => UiaaGradingScale::VIPlus,
+            12 => UiaaGradingScale::VIIMinus,
+            13 => UiaaGradingScale::VII,
+            14 => UiaaGradingScale::VIIPlus,
+            15 => UiaaGradingScale::VIIIMinus,
+            16 => UiaaGradingScale::VIII,
+            17 => UiaaGradingScale::VIIIPlus,
+            18 => UiaaGradingScale::IXMinus,
+            19 => UiaaGradingScale::IX,
+            20 => UiaaGradingScale::IXPlus,
+            21 => UiaaGradingScale::XMinus,
+            22 => UiaaGradingScale::X,
+            23 => UiaaGradingScale::XPlus,
+            24 => UiaaGradingScale::XIMinus,
+            25 => UiaaGradingScale::XI,
+            26 => UiaaGradingScale::XIPlus,
+            27 => UiaaGradingScale::XIIMinus,
+            _ => UiaaGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for UiaaGradingScale {
+    fn from(value: i64) -> Self {
+        UiaaGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for UiaaGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "I" => UiaaGradingScale::I,
+            "II" => UiaaGradingScale::II,
+            "III" => UiaaGradingScale::III,
+            "IV_minus" => UiaaGradingScale::IVMinus,
+            "IV" => UiaaGradingScale::IV,
+            "IV_plus" => UiaaGradingScale::IVPlus,
+            "V_minus" => UiaaGradingScale::VMinus,
+            "V" => UiaaGradingScale::V,
+            "V_plus" => UiaaGradingScale::VPlus,
+            "VI_minus" => UiaaGradingScale::VIMinus,
+            "VI" => UiaaGradingScale::VI,
+            "VI_plus" => UiaaGradingScale::VIPlus,
+            "VII_minus" => UiaaGradingScale::VIIMinus,
+            "VII" => UiaaGradingScale::VII,
+            "VII_plus" => UiaaGradingScale::VIIPlus,
+            "VIII_minus" => UiaaGradingScale::VIIIMinus,
+            "VIII" => UiaaGradingScale::VIII,
+            "VIII_plus" => UiaaGradingScale::VIIIPlus,
+            "IX_minus" => UiaaGradingScale::IXMinus,
+            "IX" => UiaaGradingScale::IX,
+            "IX_plus" => UiaaGradingScale::IXPlus,
+            "X_minus" => UiaaGradingScale::XMinus,
+            "X" => UiaaGradingScale::X,
+            "X_plus" => UiaaGradingScale::XPlus,
+            "XI_minus" => UiaaGradingScale::XIMinus,
+            "XI" => UiaaGradingScale::XI,
+            "XI_plus" => UiaaGradingScale::XIPlus,
+            "XII_minus" => UiaaGradingScale::XIIMinus,
+            &_ => UiaaGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for UiaaGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum FrenchGradingScale {
+    #[doc = "1"]
+    Name1,
+    #[doc = "2"]
+    Name2,
+    #[doc = "3"]
+    Name3,
+    #[doc = "4a"]
+    Name4a,
+    #[doc = "4b"]
+    Name4b,
+    #[doc = "4c"]
+    Name4c,
+    #[doc = "5a"]
+    Name5a,
+    #[doc = "5b"]
+    Name5b,
+    #[doc = "5c"]
+    Name5c,
+    #[doc = "6a"]
+    Name6a,
+    #[doc = "6a+"]
+    Name6aPlus,
+    #[doc = "6b"]
+    Name6b,
+    #[doc = "6b+"]
+    Name6bPlus,
+    #[doc = "6c"]
+    Name6c,
+    #[doc = "6c+"]
+    Name6cPlus,
+    #[doc = "7a"]
+    Name7a,
+    #[doc = "7a+"]
+    Name7aPlus,
+    #[doc = "7b"]
+    Name7b,
+    #[doc = "7b+"]
+    Name7bPlus,
+    #[doc = "7c"]
+    Name7c,
+    #[doc = "7c+"]
+    Name7cPlus,
+    #[doc = "8a"]
+    Name8a,
+    #[doc = "8a+"]
+    Name8aPlus,
+    #[doc = "8b"]
+    Name8b,
+    #[doc = "8b+"]
+    Name8bPlus,
+    #[doc = "8c"]
+    Name8c,
+    #[doc = "8c+"]
+    Name8cPlus,
+    #[doc = "9a"]
+    Name9a,
+    #[doc = "9a+"]
+    Name9aPlus,
+    #[doc = "9b"]
+    Name9b,
+    UnknownVariant(u8),
+}
+impl FrenchGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=29i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            FrenchGradingScale::Name1 => 0,
+            FrenchGradingScale::Name2 => 1,
+            FrenchGradingScale::Name3 => 2,
+            FrenchGradingScale::Name4a => 3,
+            FrenchGradingScale::Name4b => 4,
+            FrenchGradingScale::Name4c => 5,
+            FrenchGradingScale::Name5a => 6,
+            FrenchGradingScale::Name5b => 7,
+            FrenchGradingScale::Name5c => 8,
+            FrenchGradingScale::Name6a => 9,
+            FrenchGradingScale::Name6aPlus => 10,
+            FrenchGradingScale::Name6b => 11,
+            FrenchGradingScale::Name6bPlus => 12,
+            FrenchGradingScale::Name6c => 13,
+            FrenchGradingScale::Name6cPlus => 14,
+            FrenchGradingScale::Name7a => 15,
+            FrenchGradingScale::Name7aPlus => 16,
+            FrenchGradingScale::Name7b => 17,
+            FrenchGradingScale::Name7bPlus => 18,
+            FrenchGradingScale::Name7c => 19,
+            FrenchGradingScale::Name7cPlus => 20,
+            FrenchGradingScale::Name8a => 21,
+            FrenchGradingScale::Name8aPlus => 22,
+            FrenchGradingScale::Name8b => 23,
+            FrenchGradingScale::Name8bPlus => 24,
+            FrenchGradingScale::Name8c => 25,
+            FrenchGradingScale::Name8cPlus => 26,
+            FrenchGradingScale::Name9a => 27,
+            FrenchGradingScale::Name9aPlus => 28,
+            FrenchGradingScale::Name9b => 29,
+            FrenchGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for FrenchGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            FrenchGradingScale::Name1 => write!(f, "1"),
+            FrenchGradingScale::Name2 => write!(f, "2"),
+            FrenchGradingScale::Name3 => write!(f, "3"),
+            FrenchGradingScale::Name4a => write!(f, "4a"),
+            FrenchGradingScale::Name4b => write!(f, "4b"),
+            FrenchGradingScale::Name4c => write!(f, "4c"),
+            FrenchGradingScale::Name5a => write!(f, "5a"),
+            FrenchGradingScale::Name5b => write!(f, "5b"),
+            FrenchGradingScale::Name5c => write!(f, "5c"),
+            FrenchGradingScale::Name6a => write!(f, "6a"),
+            FrenchGradingScale::Name6aPlus => write!(f, "6a_plus"),
+            FrenchGradingScale::Name6b => write!(f, "6b"),
+            FrenchGradingScale::Name6bPlus => write!(f, "6b_plus"),
+            FrenchGradingScale::Name6c => write!(f, "6c"),
+            FrenchGradingScale::Name6cPlus => write!(f, "6c_plus"),
+            FrenchGradingScale::Name7a => write!(f, "7a"),
+            FrenchGradingScale::Name7aPlus => write!(f, "7a_plus"),
+            FrenchGradingScale::Name7b => write!(f, "7b"),
+            FrenchGradingScale::Name7bPlus => write!(f, "7b_plus"),
+            FrenchGradingScale::Name7c => write!(f, "7c"),
+            FrenchGradingScale::Name7cPlus => write!(f, "7c_plus"),
+            FrenchGradingScale::Name8a => write!(f, "8a"),
+            FrenchGradingScale::Name8aPlus => write!(f, "8a_plus"),
+            FrenchGradingScale::Name8b => write!(f, "8b"),
+            FrenchGradingScale::Name8bPlus => write!(f, "8b_plus"),
+            FrenchGradingScale::Name8c => write!(f, "8c"),
+            FrenchGradingScale::Name8cPlus => write!(f, "8c_plus"),
+            FrenchGradingScale::Name9a => write!(f, "9a"),
+            FrenchGradingScale::Name9aPlus => write!(f, "9a_plus"),
+            FrenchGradingScale::Name9b => write!(f, "9b"),
+            FrenchGradingScale::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for FrenchGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => FrenchGradingScale::Name1,
+            1 => FrenchGradingScale::Name2,
+            2 => FrenchGradingScale::Name3,
+            3 => FrenchGradingScale::Name4a,
+            4 => FrenchGradingScale::Name4b,
+            5 => FrenchGradingScale::Name4c,
+            6 => FrenchGradingScale::Name5a,
+            7 => FrenchGradingScale::Name5b,
+            8 => FrenchGradingScale::Name5c,
+            9 => FrenchGradingScale::Name6a,
+            10 => FrenchGradingScale::Name6aPlus,
+            11 => FrenchGradingScale::Name6b,
+            12 => FrenchGradingScale::Name6bPlus,
+            13 => FrenchGradingScale::Name6c,
+            14 => FrenchGradingScale::Name6cPlus,
+            15 => FrenchGradingScale::Name7a,
+            16 => FrenchGradingScale::Name7aPlus,
+            17 => FrenchGradingScale::Name7b,
+            18 => FrenchGradingScale::Name7bPlus,
+            19 => FrenchGradingScale::Name7c,
+            20 => FrenchGradingScale::Name7cPlus,
+            21 => FrenchGradingScale::Name8a,
+            22 => FrenchGradingScale::Name8aPlus,
+            23 => FrenchGradingScale::Name8b,
+            24 => FrenchGradingScale::Name8bPlus,
+            25 => FrenchGradingScale::Name8c,
+            26 => FrenchGradingScale::Name8cPlus,
+            27 => FrenchGradingScale::Name9a,
+            28 => FrenchGradingScale::Name9aPlus,
+            29 => FrenchGradingScale::Name9b,
+            _ => FrenchGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for FrenchGradingScale {
+    fn from(value: i64) -> Self {
+        FrenchGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for FrenchGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "1" => FrenchGradingScale::Name1,
+            "2" => FrenchGradingScale::Name2,
+            "3" => FrenchGradingScale::Name3,
+            "4a" => FrenchGradingScale::Name4a,
+            "4b" => FrenchGradingScale::Name4b,
+            "4c" => FrenchGradingScale::Name4c,
+            "5a" => FrenchGradingScale::Name5a,
+            "5b" => FrenchGradingScale::Name5b,
+            "5c" => FrenchGradingScale::Name5c,
+            "6a" => FrenchGradingScale::Name6a,
+            "6a_plus" => FrenchGradingScale::Name6aPlus,
+            "6b" => FrenchGradingScale::Name6b,
+            "6b_plus" => FrenchGradingScale::Name6bPlus,
+            "6c" => FrenchGradingScale::Name6c,
+            "6c_plus" => FrenchGradingScale::Name6cPlus,
+            "7a" => FrenchGradingScale::Name7a,
+            "7a_plus" => FrenchGradingScale::Name7aPlus,
+            "7b" => FrenchGradingScale::Name7b,
+            "7b_plus" => FrenchGradingScale::Name7bPlus,
+            "7c" => FrenchGradingScale::Name7c,
+            "7c_plus" => FrenchGradingScale::Name7cPlus,
+            "8a" => FrenchGradingScale::Name8a,
+            "8a_plus" => FrenchGradingScale::Name8aPlus,
+            "8b" => FrenchGradingScale::Name8b,
+            "8b_plus" => FrenchGradingScale::Name8bPlus,
+            "8c" => FrenchGradingScale::Name8c,
+            "8c_plus" => FrenchGradingScale::Name8cPlus,
+            "9a" => FrenchGradingScale::Name9a,
+            "9a_plus" => FrenchGradingScale::Name9aPlus,
+            "9b" => FrenchGradingScale::Name9b,
+            &_ => FrenchGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for FrenchGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum BritishAdjectivalGradingScale {
+    #[doc = "M"]
+    M,
+    #[doc = "D"]
+    D,
+    #[doc = "HD"]
+    HD,
+    #[doc = "VD"]
+    VD,
+    #[doc = "MS"]
+    MS,
+    #[doc = "S"]
+    S,
+    #[doc = "HS"]
+    HS,
+    #[doc = "MVS"]
+    MVS,
+    #[doc = "VS"]
+    VS,
+    #[doc = "HVS"]
+    HVS,
+    #[doc = "E1"]
+    E1,
+    #[doc = "E2"]
+    E2,
+    #[doc = "E3"]
+    E3,
+    #[doc = "E4"]
+    E4,
+    #[doc = "E5"]
+    E5,
+    #[doc = "E6"]
+    E6,
+    #[doc = "E7"]
+    E7,
+    #[doc = "E8"]
+    E8,
+    #[doc = "E9"]
+    E9,
+    #[doc = "E10"]
+    E10,
+    #[doc = "E11"]
+    E11,
+    UnknownVariant(u8),
+}
+impl BritishAdjectivalGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=20i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            BritishAdjectivalGradingScale::M => 0,
+            BritishAdjectivalGradingScale::D => 1,
+            BritishAdjectivalGradingScale::HD => 2,
+            BritishAdjectivalGradingScale::VD => 3,
+            BritishAdjectivalGradingScale::MS => 4,
+            BritishAdjectivalGradingScale::S => 5,
+            BritishAdjectivalGradingScale::HS => 6,
+            BritishAdjectivalGradingScale::MVS => 7,
+            BritishAdjectivalGradingScale::VS => 8,
+            BritishAdjectivalGradingScale::HVS => 9,
+            BritishAdjectivalGradingScale::E1 => 10,
+            BritishAdjectivalGradingScale::E2 => 11,
+            BritishAdjectivalGradingScale::E3 => 12,
+            BritishAdjectivalGradingScale::E4 => 13,
+            BritishAdjectivalGradingScale::E5 => 14,
+            BritishAdjectivalGradingScale::E6 => 15,
+            BritishAdjectivalGradingScale::E7 => 16,
+            BritishAdjectivalGradingScale::E8 => 17,
+            BritishAdjectivalGradingScale::E9 => 18,
+            BritishAdjectivalGradingScale::E10 => 19,
+            BritishAdjectivalGradingScale::E11 => 20,
+            BritishAdjectivalGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for BritishAdjectivalGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            BritishAdjectivalGradingScale::M => write!(f, "M"),
+            BritishAdjectivalGradingScale::D => write!(f, "D"),
+            BritishAdjectivalGradingScale::HD => write!(f, "HD"),
+            BritishAdjectivalGradingScale::VD => write!(f, "VD"),
+            BritishAdjectivalGradingScale::MS => write!(f, "MS"),
+            BritishAdjectivalGradingScale::S => write!(f, "S"),
+            BritishAdjectivalGradingScale::HS => write!(f, "HS"),
+            BritishAdjectivalGradingScale::MVS => write!(f, "MVS"),
+            BritishAdjectivalGradingScale::VS => write!(f, "VS"),
+            BritishAdjectivalGradingScale::HVS => write!(f, "HVS"),
+            BritishAdjectivalGradingScale::E1 => write!(f, "E1"),
+            BritishAdjectivalGradingScale::E2 => write!(f, "E2"),
+            BritishAdjectivalGradingScale::E3 => write!(f, "E3"),
+            BritishAdjectivalGradingScale::E4 => write!(f, "E4"),
+            BritishAdjectivalGradingScale::E5 => write!(f, "E5"),
+            BritishAdjectivalGradingScale::E6 => write!(f, "E6"),
+            BritishAdjectivalGradingScale::E7 => write!(f, "E7"),
+            BritishAdjectivalGradingScale::E8 => write!(f, "E8"),
+            BritishAdjectivalGradingScale::E9 => write!(f, "E9"),
+            BritishAdjectivalGradingScale::E10 => write!(f, "E10"),
+            BritishAdjectivalGradingScale::E11 => write!(f, "E11"),
+            BritishAdjectivalGradingScale::UnknownVariant(value) => {
+                write!(f, "unknown_variant_{}", value)
+            }
+        }
+    }
+}
+impl convert::From<u8> for BritishAdjectivalGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => BritishAdjectivalGradingScale::M,
+            1 => BritishAdjectivalGradingScale::D,
+            2 => BritishAdjectivalGradingScale::HD,
+            3 => BritishAdjectivalGradingScale::VD,
+            4 => BritishAdjectivalGradingScale::MS,
+            5 => BritishAdjectivalGradingScale::S,
+            6 => BritishAdjectivalGradingScale::HS,
+            7 => BritishAdjectivalGradingScale::MVS,
+            8 => BritishAdjectivalGradingScale::VS,
+            9 => BritishAdjectivalGradingScale::HVS,
+            10 => BritishAdjectivalGradingScale::E1,
+            11 => BritishAdjectivalGradingScale::E2,
+            12 => BritishAdjectivalGradingScale::E3,
+            13 => BritishAdjectivalGradingScale::E4,
+            14 => BritishAdjectivalGradingScale::E5,
+            15 => BritishAdjectivalGradingScale::E6,
+            16 => BritishAdjectivalGradingScale::E7,
+            17 => BritishAdjectivalGradingScale::E8,
+            18 => BritishAdjectivalGradingScale::E9,
+            19 => BritishAdjectivalGradingScale::E10,
+            20 => BritishAdjectivalGradingScale::E11,
+            _ => BritishAdjectivalGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for BritishAdjectivalGradingScale {
+    fn from(value: i64) -> Self {
+        BritishAdjectivalGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for BritishAdjectivalGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "M" => BritishAdjectivalGradingScale::M,
+            "D" => BritishAdjectivalGradingScale::D,
+            "HD" => BritishAdjectivalGradingScale::HD,
+            "VD" => BritishAdjectivalGradingScale::VD,
+            "MS" => BritishAdjectivalGradingScale::MS,
+            "S" => BritishAdjectivalGradingScale::S,
+            "HS" => BritishAdjectivalGradingScale::HS,
+            "MVS" => BritishAdjectivalGradingScale::MVS,
+            "VS" => BritishAdjectivalGradingScale::VS,
+            "HVS" => BritishAdjectivalGradingScale::HVS,
+            "E1" => BritishAdjectivalGradingScale::E1,
+            "E2" => BritishAdjectivalGradingScale::E2,
+            "E3" => BritishAdjectivalGradingScale::E3,
+            "E4" => BritishAdjectivalGradingScale::E4,
+            "E5" => BritishAdjectivalGradingScale::E5,
+            "E6" => BritishAdjectivalGradingScale::E6,
+            "E7" => BritishAdjectivalGradingScale::E7,
+            "E8" => BritishAdjectivalGradingScale::E8,
+            "E9" => BritishAdjectivalGradingScale::E9,
+            "E10" => BritishAdjectivalGradingScale::E10,
+            "E11" => BritishAdjectivalGradingScale::E11,
+            &_ => BritishAdjectivalGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for BritishAdjectivalGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum BritishTechnicalGradingScale {
+    #[doc = "1"]
+    Name1,
+    #[doc = "2"]
+    Name2,
+    #[doc = "3"]
+    Name3,
+    #[doc = "4a"]
+    Name4a,
+    #[doc = "4b"]
+    Name4b,
+    #[doc = "4c"]
+    Name4c,
+    #[doc = "5a"]
+    Name5a,
+    #[doc = "5b"]
+    Name5b,
+    #[doc = "5c"]
+    Name5c,
+    #[doc = "6a"]
+    Name6a,
+    #[doc = "6b"]
+    Name6b,
+    #[doc = "6c"]
+    Name6c,
+    #[doc = "7a"]
+    Name7a,
+    #[doc = "7b"]
+    Name7b,
+    #[doc = "7c"]
+    Name7c,
+    UnknownVariant(u8),
+}
+impl BritishTechnicalGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=14i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            BritishTechnicalGradingScale::Name1 => 0,
+            BritishTechnicalGradingScale::Name2 => 1,
+            BritishTechnicalGradingScale::Name3 => 2,
+            BritishTechnicalGradingScale::Name4a => 3,
+            BritishTechnicalGradingScale::Name4b => 4,
+            BritishTechnicalGradingScale::Name4c => 5,
+            BritishTechnicalGradingScale::Name5a => 6,
+            BritishTechnicalGradingScale::Name5b => 7,
+            BritishTechnicalGradingScale::Name5c => 8,
+            BritishTechnicalGradingScale::Name6a => 9,
+            BritishTechnicalGradingScale::Name6b => 10,
+            BritishTechnicalGradingScale::Name6c => 11,
+            BritishTechnicalGradingScale::Name7a => 12,
+            BritishTechnicalGradingScale::Name7b => 13,
+            BritishTechnicalGradingScale::Name7c => 14,
+            BritishTechnicalGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for BritishTechnicalGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            BritishTechnicalGradingScale::Name1 => write!(f, "1"),
+            BritishTechnicalGradingScale::Name2 => write!(f, "2"),
+            BritishTechnicalGradingScale::Name3 => write!(f, "3"),
+            BritishTechnicalGradingScale::Name4a => write!(f, "4a"),
+            BritishTechnicalGradingScale::Name4b => write!(f, "4b"),
+            BritishTechnicalGradingScale::Name4c => write!(f, "4c"),
+            BritishTechnicalGradingScale::Name5a => write!(f, "5a"),
+            BritishTechnicalGradingScale::Name5b => write!(f, "5b"),
+            BritishTechnicalGradingScale::Name5c => write!(f, "5c"),
+            BritishTechnicalGradingScale::Name6a => write!(f, "6a"),
+            BritishTechnicalGradingScale::Name6b => write!(f, "6b"),
+            BritishTechnicalGradingScale::Name6c => write!(f, "6c"),
+            BritishTechnicalGradingScale::Name7a => write!(f, "7a"),
+            BritishTechnicalGradingScale::Name7b => write!(f, "7b"),
+            BritishTechnicalGradingScale::Name7c => write!(f, "7c"),
+            BritishTechnicalGradingScale::UnknownVariant(value) => {
+                write!(f, "unknown_variant_{}", value)
+            }
+        }
+    }
+}
+impl convert::From<u8> for BritishTechnicalGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => BritishTechnicalGradingScale::Name1,
+            1 => BritishTechnicalGradingScale::Name2,
+            2 => BritishTechnicalGradingScale::Name3,
+            3 => BritishTechnicalGradingScale::Name4a,
+            4 => BritishTechnicalGradingScale::Name4b,
+            5 => BritishTechnicalGradingScale::Name4c,
+            6 => BritishTechnicalGradingScale::Name5a,
+            7 => BritishTechnicalGradingScale::Name5b,
+            8 => BritishTechnicalGradingScale::Name5c,
+            9 => BritishTechnicalGradingScale::Name6a,
+            10 => BritishTechnicalGradingScale::Name6b,
+            11 => BritishTechnicalGradingScale::Name6c,
+            12 => BritishTechnicalGradingScale::Name7a,
+            13 => BritishTechnicalGradingScale::Name7b,
+            14 => BritishTechnicalGradingScale::Name7c,
+            _ => BritishTechnicalGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for BritishTechnicalGradingScale {
+    fn from(value: i64) -> Self {
+        BritishTechnicalGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for BritishTechnicalGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "1" => BritishTechnicalGradingScale::Name1,
+            "2" => BritishTechnicalGradingScale::Name2,
+            "3" => BritishTechnicalGradingScale::Name3,
+            "4a" => BritishTechnicalGradingScale::Name4a,
+            "4b" => BritishTechnicalGradingScale::Name4b,
+            "4c" => BritishTechnicalGradingScale::Name4c,
+            "5a" => BritishTechnicalGradingScale::Name5a,
+            "5b" => BritishTechnicalGradingScale::Name5b,
+            "5c" => BritishTechnicalGradingScale::Name5c,
+            "6a" => BritishTechnicalGradingScale::Name6a,
+            "6b" => BritishTechnicalGradingScale::Name6b,
+            "6c" => BritishTechnicalGradingScale::Name6c,
+            "7a" => BritishTechnicalGradingScale::Name7a,
+            "7b" => BritishTechnicalGradingScale::Name7b,
+            "7c" => BritishTechnicalGradingScale::Name7c,
+            &_ => BritishTechnicalGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for BritishTechnicalGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum EwbankGradingScale {
+    #[doc = "4"]
+    Name4,
+    #[doc = "5"]
+    Name5,
+    #[doc = "6"]
+    Name6,
+    #[doc = "7"]
+    Name7,
+    #[doc = "8"]
+    Name8,
+    #[doc = "9"]
+    Name9,
+    #[doc = "10"]
+    Name10,
+    #[doc = "11"]
+    Name11,
+    #[doc = "12"]
+    Name12,
+    #[doc = "13"]
+    Name13,
+    #[doc = "14"]
+    Name14,
+    #[doc = "15"]
+    Name15,
+    #[doc = "16"]
+    Name16,
+    #[doc = "17"]
+    Name17,
+    #[doc = "18"]
+    Name18,
+    #[doc = "19"]
+    Name19,
+    #[doc = "20"]
+    Name20,
+    #[doc = "21"]
+    Name21,
+    #[doc = "22"]
+    Name22,
+    #[doc = "23"]
+    Name23,
+    #[doc = "24"]
+    Name24,
+    #[doc = "25"]
+    Name25,
+    #[doc = "26"]
+    Name26,
+    #[doc = "27"]
+    Name27,
+    #[doc = "28"]
+    Name28,
+    #[doc = "29"]
+    Name29,
+    #[doc = "30"]
+    Name30,
+    #[doc = "31"]
+    Name31,
+    #[doc = "32"]
+    Name32,
+    #[doc = "33"]
+    Name33,
+    #[doc = "34"]
+    Name34,
+    #[doc = "35"]
+    Name35,
+    #[doc = "36"]
+    Name36,
+    #[doc = "37"]
+    Name37,
+    #[doc = "38"]
+    Name38,
+    UnknownVariant(u8),
+}
+impl EwbankGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=34i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            EwbankGradingScale::Name4 => 0,
+            EwbankGradingScale::Name5 => 1,
+            EwbankGradingScale::Name6 => 2,
+            EwbankGradingScale::Name7 => 3,
+            EwbankGradingScale::Name8 => 4,
+            EwbankGradingScale::Name9 => 5,
+            EwbankGradingScale::Name10 => 6,
+            EwbankGradingScale::Name11 => 7,
+            EwbankGradingScale::Name12 => 8,
+            EwbankGradingScale::Name13 => 9,
+            EwbankGradingScale::Name14 => 10,
+            EwbankGradingScale::Name15 => 11,
+            EwbankGradingScale::Name16 => 12,
+            EwbankGradingScale::Name17 => 13,
+            EwbankGradingScale::Name18 => 14,
+            EwbankGradingScale::Name19 => 15,
+            EwbankGradingScale::Name20 => 16,
+            EwbankGradingScale::Name21 => 17,
+            EwbankGradingScale::Name22 => 18,
+            EwbankGradingScale::Name23 => 19,
+            EwbankGradingScale::Name24 => 20,
+            EwbankGradingScale::Name25 => 21,
+            EwbankGradingScale::Name26 => 22,
+            EwbankGradingScale::Name27 => 23,
+            EwbankGradingScale::Name28 => 24,
+            EwbankGradingScale::Name29 => 25,
+            EwbankGradingScale::Name30 => 26,
+            EwbankGradingScale::Name31 => 27,
+            EwbankGradingScale::Name32 => 28,
+            EwbankGradingScale::Name33 => 29,
+            EwbankGradingScale::Name34 => 30,
+            EwbankGradingScale::Name35 => 31,
+            EwbankGradingScale::Name36 => 32,
+            EwbankGradingScale::Name37 => 33,
+            EwbankGradingScale::Name38 => 34,
+            EwbankGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for EwbankGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            EwbankGradingScale::Name4 => write!(f, "4"),
+            EwbankGradingScale::Name5 => write!(f, "5"),
+            EwbankGradingScale::Name6 => write!(f, "6"),
+            EwbankGradingScale::Name7 => write!(f, "7"),
+            EwbankGradingScale::Name8 => write!(f, "8"),
+            EwbankGradingScale::Name9 => write!(f, "9"),
+            EwbankGradingScale::Name10 => write!(f, "10"),
+            EwbankGradingScale::Name11 => write!(f, "11"),
+            EwbankGradingScale::Name12 => write!(f, "12"),
+            EwbankGradingScale::Name13 => write!(f, "13"),
+            EwbankGradingScale::Name14 => write!(f, "14"),
+            EwbankGradingScale::Name15 => write!(f, "15"),
+            EwbankGradingScale::Name16 => write!(f, "16"),
+            EwbankGradingScale::Name17 => write!(f, "17"),
+            EwbankGradingScale::Name18 => write!(f, "18"),
+            EwbankGradingScale::Name19 => write!(f, "19"),
+            EwbankGradingScale::Name20 => write!(f, "20"),
+            EwbankGradingScale::Name21 => write!(f, "21"),
+            EwbankGradingScale::Name22 => write!(f, "22"),
+            EwbankGradingScale::Name23 => write!(f, "23"),
+            EwbankGradingScale::Name24 => write!(f, "24"),
+            EwbankGradingScale::Name25 => write!(f, "25"),
+            EwbankGradingScale::Name26 => write!(f, "26"),
+            EwbankGradingScale::Name27 => write!(f, "27"),
+            EwbankGradingScale::Name28 => write!(f, "28"),
+            EwbankGradingScale::Name29 => write!(f, "29"),
+            EwbankGradingScale::Name30 => write!(f, "30"),
+            EwbankGradingScale::Name31 => write!(f, "31"),
+            EwbankGradingScale::Name32 => write!(f, "32"),
+            EwbankGradingScale::Name33 => write!(f, "33"),
+            EwbankGradingScale::Name34 => write!(f, "34"),
+            EwbankGradingScale::Name35 => write!(f, "35"),
+            EwbankGradingScale::Name36 => write!(f, "36"),
+            EwbankGradingScale::Name37 => write!(f, "37"),
+            EwbankGradingScale::Name38 => write!(f, "38"),
+            EwbankGradingScale::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for EwbankGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => EwbankGradingScale::Name4,
+            1 => EwbankGradingScale::Name5,
+            2 => EwbankGradingScale::Name6,
+            3 => EwbankGradingScale::Name7,
+            4 => EwbankGradingScale::Name8,
+            5 => EwbankGradingScale::Name9,
+            6 => EwbankGradingScale::Name10,
+            7 => EwbankGradingScale::Name11,
+            8 => EwbankGradingScale::Name12,
+            9 => EwbankGradingScale::Name13,
+            10 => EwbankGradingScale::Name14,
+            11 => EwbankGradingScale::Name15,
+            12 => EwbankGradingScale::Name16,
+            13 => EwbankGradingScale::Name17,
+            14 => EwbankGradingScale::Name18,
+            15 => EwbankGradingScale::Name19,
+            16 => EwbankGradingScale::Name20,
+            17 => EwbankGradingScale::Name21,
+            18 => EwbankGradingScale::Name22,
+            19 => EwbankGradingScale::Name23,
+            20 => EwbankGradingScale::Name24,
+            21 => EwbankGradingScale::Name25,
+            22 => EwbankGradingScale::Name26,
+            23 => EwbankGradingScale::Name27,
+            24 => EwbankGradingScale::Name28,
+            25 => EwbankGradingScale::Name29,
+            26 => EwbankGradingScale::Name30,
+            27 => EwbankGradingScale::Name31,
+            28 => EwbankGradingScale::Name32,
+            29 => EwbankGradingScale::Name33,
+            30 => EwbankGradingScale::Name34,
+            31 => EwbankGradingScale::Name35,
+            32 => EwbankGradingScale::Name36,
+            33 => EwbankGradingScale::Name37,
+            34 => EwbankGradingScale::Name38,
+            _ => EwbankGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for EwbankGradingScale {
+    fn from(value: i64) -> Self {
+        EwbankGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for EwbankGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "4" => EwbankGradingScale::Name4,
+            "5" => EwbankGradingScale::Name5,
+            "6" => EwbankGradingScale::Name6,
+            "7" => EwbankGradingScale::Name7,
+            "8" => EwbankGradingScale::Name8,
+            "9" => EwbankGradingScale::Name9,
+            "10" => EwbankGradingScale::Name10,
+            "11" => EwbankGradingScale::Name11,
+            "12" => EwbankGradingScale::Name12,
+            "13" => EwbankGradingScale::Name13,
+            "14" => EwbankGradingScale::Name14,
+            "15" => EwbankGradingScale::Name15,
+            "16" => EwbankGradingScale::Name16,
+            "17" => EwbankGradingScale::Name17,
+            "18" => EwbankGradingScale::Name18,
+            "19" => EwbankGradingScale::Name19,
+            "20" => EwbankGradingScale::Name20,
+            "21" => EwbankGradingScale::Name21,
+            "22" => EwbankGradingScale::Name22,
+            "23" => EwbankGradingScale::Name23,
+            "24" => EwbankGradingScale::Name24,
+            "25" => EwbankGradingScale::Name25,
+            "26" => EwbankGradingScale::Name26,
+            "27" => EwbankGradingScale::Name27,
+            "28" => EwbankGradingScale::Name28,
+            "29" => EwbankGradingScale::Name29,
+            "30" => EwbankGradingScale::Name30,
+            "31" => EwbankGradingScale::Name31,
+            "32" => EwbankGradingScale::Name32,
+            "33" => EwbankGradingScale::Name33,
+            "34" => EwbankGradingScale::Name34,
+            "35" => EwbankGradingScale::Name35,
+            "36" => EwbankGradingScale::Name36,
+            "37" => EwbankGradingScale::Name37,
+            "38" => EwbankGradingScale::Name38,
+            &_ => EwbankGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for EwbankGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum BrazilianGradingScale {
+    #[doc = "2"]
+    Name2,
+    #[doc = "3"]
+    Name3,
+    #[doc = "3c"]
+    Name3c,
+    #[doc = "4"]
+    Name4,
+    #[doc = "5a"]
+    Name5a,
+    #[doc = "5b"]
+    Name5b,
+    #[doc = "5c"]
+    Name5c,
+    #[doc = "6a"]
+    Name6a,
+    #[doc = "6b"]
+    Name6b,
+    #[doc = "6c"]
+    Name6c,
+    #[doc = "7a"]
+    Name7a,
+    #[doc = "7b"]
+    Name7b,
+    #[doc = "7c"]
+    Name7c,
+    #[doc = "8a"]
+    Name8a,
+    #[doc = "8b"]
+    Name8b,
+    #[doc = "8c"]
+    Name8c,
+    #[doc = "9a"]
+    Name9a,
+    #[doc = "9b"]
+    Name9b,
+    #[doc = "9c"]
+    Name9c,
+    #[doc = "10a"]
+    Name10a,
+    #[doc = "10b"]
+    Name10b,
+    #[doc = "10c"]
+    Name10c,
+    #[doc = "11a"]
+    Name11a,
+    #[doc = "11b"]
+    Name11b,
+    #[doc = "11c"]
+    Name11c,
+    #[doc = "12a"]
+    Name12a,
+    #[doc = "12b"]
+    Name12b,
+    UnknownVariant(u8),
+}
+impl BrazilianGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=26i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            BrazilianGradingScale::Name2 => 0,
+            BrazilianGradingScale::Name3 => 1,
+            BrazilianGradingScale::Name3c => 2,
+            BrazilianGradingScale::Name4 => 3,
+            BrazilianGradingScale::Name5a => 4,
+            BrazilianGradingScale::Name5b => 5,
+            BrazilianGradingScale::Name5c => 6,
+            BrazilianGradingScale::Name6a => 7,
+            BrazilianGradingScale::Name6b => 8,
+            BrazilianGradingScale::Name6c => 9,
+            BrazilianGradingScale::Name7a => 10,
+            BrazilianGradingScale::Name7b => 11,
+            BrazilianGradingScale::Name7c => 12,
+            BrazilianGradingScale::Name8a => 13,
+            BrazilianGradingScale::Name8b => 14,
+            BrazilianGradingScale::Name8c => 15,
+            BrazilianGradingScale::Name9a => 16,
+            BrazilianGradingScale::Name9b => 17,
+            BrazilianGradingScale::Name9c => 18,
+            BrazilianGradingScale::Name10a => 19,
+            BrazilianGradingScale::Name10b => 20,
+            BrazilianGradingScale::Name10c => 21,
+            BrazilianGradingScale::Name11a => 22,
+            BrazilianGradingScale::Name11b => 23,
+            BrazilianGradingScale::Name11c => 24,
+            BrazilianGradingScale::Name12a => 25,
+            BrazilianGradingScale::Name12b => 26,
+            BrazilianGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for BrazilianGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            BrazilianGradingScale::Name2 => write!(f, "2"),
+            BrazilianGradingScale::Name3 => write!(f, "3"),
+            BrazilianGradingScale::Name3c => write!(f, "3c"),
+            BrazilianGradingScale::Name4 => write!(f, "4"),
+            BrazilianGradingScale::Name5a => write!(f, "5a"),
+            BrazilianGradingScale::Name5b => write!(f, "5b"),
+            BrazilianGradingScale::Name5c => write!(f, "5c"),
+            BrazilianGradingScale::Name6a => write!(f, "6a"),
+            BrazilianGradingScale::Name6b => write!(f, "6b"),
+            BrazilianGradingScale::Name6c => write!(f, "6c"),
+            BrazilianGradingScale::Name7a => write!(f, "7a"),
+            BrazilianGradingScale::Name7b => write!(f, "7b"),
+            BrazilianGradingScale::Name7c => write!(f, "7c"),
+            BrazilianGradingScale::Name8a => write!(f, "8a"),
+            BrazilianGradingScale::Name8b => write!(f, "8b"),
+            BrazilianGradingScale::Name8c => write!(f, "8c"),
+            BrazilianGradingScale::Name9a => write!(f, "9a"),
+            BrazilianGradingScale::Name9b => write!(f, "9b"),
+            BrazilianGradingScale::Name9c => write!(f, "9c"),
+            BrazilianGradingScale::Name10a => write!(f, "10a"),
+            BrazilianGradingScale::Name10b => write!(f, "10b"),
+            BrazilianGradingScale::Name10c => write!(f, "10c"),
+            BrazilianGradingScale::Name11a => write!(f, "11a"),
+            BrazilianGradingScale::Name11b => write!(f, "11b"),
+            BrazilianGradingScale::Name11c => write!(f, "11c"),
+            BrazilianGradingScale::Name12a => write!(f, "12a"),
+            BrazilianGradingScale::Name12b => write!(f, "12b"),
+            BrazilianGradingScale::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for BrazilianGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => BrazilianGradingScale::Name2,
+            1 => BrazilianGradingScale::Name3,
+            2 => BrazilianGradingScale::Name3c,
+            3 => BrazilianGradingScale::Name4,
+            4 => BrazilianGradingScale::Name5a,
+            5 => BrazilianGradingScale::Name5b,
+            6 => BrazilianGradingScale::Name5c,
+            7 => BrazilianGradingScale::Name6a,
+            8 => BrazilianGradingScale::Name6b,
+            9 => BrazilianGradingScale::Name6c,
+            10 => BrazilianGradingScale::Name7a,
+            11 => BrazilianGradingScale::Name7b,
+            12 => BrazilianGradingScale::Name7c,
+            13 => BrazilianGradingScale::Name8a,
+            14 => BrazilianGradingScale::Name8b,
+            15 => BrazilianGradingScale::Name8c,
+            16 => BrazilianGradingScale::Name9a,
+            17 => BrazilianGradingScale::Name9b,
+            18 => BrazilianGradingScale::Name9c,
+            19 => BrazilianGradingScale::Name10a,
+            20 => BrazilianGradingScale::Name10b,
+            21 => BrazilianGradingScale::Name10c,
+            22 => BrazilianGradingScale::Name11a,
+            23 => BrazilianGradingScale::Name11b,
+            24 => BrazilianGradingScale::Name11c,
+            25 => BrazilianGradingScale::Name12a,
+            26 => BrazilianGradingScale::Name12b,
+            _ => BrazilianGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for BrazilianGradingScale {
+    fn from(value: i64) -> Self {
+        BrazilianGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for BrazilianGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "2" => BrazilianGradingScale::Name2,
+            "3" => BrazilianGradingScale::Name3,
+            "3c" => BrazilianGradingScale::Name3c,
+            "4" => BrazilianGradingScale::Name4,
+            "5a" => BrazilianGradingScale::Name5a,
+            "5b" => BrazilianGradingScale::Name5b,
+            "5c" => BrazilianGradingScale::Name5c,
+            "6a" => BrazilianGradingScale::Name6a,
+            "6b" => BrazilianGradingScale::Name6b,
+            "6c" => BrazilianGradingScale::Name6c,
+            "7a" => BrazilianGradingScale::Name7a,
+            "7b" => BrazilianGradingScale::Name7b,
+            "7c" => BrazilianGradingScale::Name7c,
+            "8a" => BrazilianGradingScale::Name8a,
+            "8b" => BrazilianGradingScale::Name8b,
+            "8c" => BrazilianGradingScale::Name8c,
+            "9a" => BrazilianGradingScale::Name9a,
+            "9b" => BrazilianGradingScale::Name9b,
+            "9c" => BrazilianGradingScale::Name9c,
+            "10a" => BrazilianGradingScale::Name10a,
+            "10b" => BrazilianGradingScale::Name10b,
+            "10c" => BrazilianGradingScale::Name10c,
+            "11a" => BrazilianGradingScale::Name11a,
+            "11b" => BrazilianGradingScale::Name11b,
+            "11c" => BrazilianGradingScale::Name11c,
+            "12a" => BrazilianGradingScale::Name12a,
+            "12b" => BrazilianGradingScale::Name12b,
+            &_ => BrazilianGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for BrazilianGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum SaxonGradingScale {
+    #[doc = "I"]
+    I,
+    #[doc = "II"]
+    II,
+    #[doc = "III"]
+    III,
+    #[doc = "IV"]
+    IV,
+    #[doc = "V"]
+    V,
+    #[doc = "VI"]
+    VI,
+    #[doc = "VIIa"]
+    VIIA,
+    #[doc = "VIIb"]
+    VIIB,
+    #[doc = "VIIc"]
+    VIIC,
+    #[doc = "VIIIa"]
+    VIIIA,
+    #[doc = "VIIIb"]
+    VIIIB,
+    #[doc = "VIIIc"]
+    VIIIC,
+    #[doc = "IXa"]
+    IXA,
+    #[doc = "IXb"]
+    IXB,
+    #[doc = "IXc"]
+    IXC,
+    #[doc = "Xa"]
+    XA,
+    #[doc = "Xb"]
+    XB,
+    #[doc = "Xc"]
+    XC,
+    #[doc = "XIa"]
+    XIA,
+    #[doc = "XIb"]
+    XIB,
+    #[doc = "XIc"]
+    XIC,
+    #[doc = "XIIa"]
+    XIIA,
+    #[doc = "XIIb"]
+    XIIB,
+    #[doc = "XIIc"]
+    XIIC,
+    UnknownVariant(u8),
+}
+impl SaxonGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=23i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            SaxonGradingScale::I => 0,
+            SaxonGradingScale::II => 1,
+            SaxonGradingScale::III => 2,
+            SaxonGradingScale::IV => 3,
+            SaxonGradingScale::V => 4,
+            SaxonGradingScale::VI => 5,
+            SaxonGradingScale::VIIA => 6,
+            SaxonGradingScale::VIIB => 7,
+            SaxonGradingScale::VIIC => 8,
+            SaxonGradingScale::VIIIA => 9,
+            SaxonGradingScale::VIIIB => 10,
+            SaxonGradingScale::VIIIC => 11,
+            SaxonGradingScale::IXA => 12,
+            SaxonGradingScale::IXB => 13,
+            SaxonGradingScale::IXC => 14,
+            SaxonGradingScale::XA => 15,
+            SaxonGradingScale::XB => 16,
+            SaxonGradingScale::XC => 17,
+            SaxonGradingScale::XIA => 18,
+            SaxonGradingScale::XIB => 19,
+            SaxonGradingScale::XIC => 20,
+            SaxonGradingScale::XIIA => 21,
+            SaxonGradingScale::XIIB => 22,
+            SaxonGradingScale::XIIC => 23,
+            SaxonGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for SaxonGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            SaxonGradingScale::I => write!(f, "I"),
+            SaxonGradingScale::II => write!(f, "II"),
+            SaxonGradingScale::III => write!(f, "III"),
+            SaxonGradingScale::IV => write!(f, "IV"),
+            SaxonGradingScale::V => write!(f, "V"),
+            SaxonGradingScale::VI => write!(f, "VI"),
+            SaxonGradingScale::VIIA => write!(f, "VII_a"),
+            SaxonGradingScale::VIIB => write!(f, "VII_b"),
+            SaxonGradingScale::VIIC => write!(f, "VII_c"),
+            SaxonGradingScale::VIIIA => write!(f, "VIII_a"),
+            SaxonGradingScale::VIIIB => write!(f, "VIII_b"),
+            SaxonGradingScale::VIIIC => write!(f, "VIII_c"),
+            SaxonGradingScale::IXA => write!(f, "IX_a"),
+            SaxonGradingScale::IXB => write!(f, "IX_b"),
+            SaxonGradingScale::IXC => write!(f, "IX_c"),
+            SaxonGradingScale::XA => write!(f, "X_a"),
+            SaxonGradingScale::XB => write!(f, "X_b"),
+            SaxonGradingScale::XC => write!(f, "X_c"),
+            SaxonGradingScale::XIA => write!(f, "XI_a"),
+            SaxonGradingScale::XIB => write!(f, "XI_b"),
+            SaxonGradingScale::XIC => write!(f, "XI_c"),
+            SaxonGradingScale::XIIA => write!(f, "XII_a"),
+            SaxonGradingScale::XIIB => write!(f, "XII_b"),
+            SaxonGradingScale::XIIC => write!(f, "XII_c"),
+            SaxonGradingScale::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for SaxonGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => SaxonGradingScale::I,
+            1 => SaxonGradingScale::II,
+            2 => SaxonGradingScale::III,
+            3 => SaxonGradingScale::IV,
+            4 => SaxonGradingScale::V,
+            5 => SaxonGradingScale::VI,
+            6 => SaxonGradingScale::VIIA,
+            7 => SaxonGradingScale::VIIB,
+            8 => SaxonGradingScale::VIIC,
+            9 => SaxonGradingScale::VIIIA,
+            10 => SaxonGradingScale::VIIIB,
+            11 => SaxonGradingScale::VIIIC,
+            12 => SaxonGradingScale::IXA,
+            13 => SaxonGradingScale::IXB,
+            14 => SaxonGradingScale::IXC,
+            15 => SaxonGradingScale::XA,
+            16 => SaxonGradingScale::XB,
+            17 => SaxonGradingScale::XC,
+            18 => SaxonGradingScale::XIA,
+            19 => SaxonGradingScale::XIB,
+            20 => SaxonGradingScale::XIC,
+            21 => SaxonGradingScale::XIIA,
+            22 => SaxonGradingScale::XIIB,
+            23 => SaxonGradingScale::XIIC,
+            _ => SaxonGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for SaxonGradingScale {
+    fn from(value: i64) -> Self {
+        SaxonGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for SaxonGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "I" => SaxonGradingScale::I,
+            "II" => SaxonGradingScale::II,
+            "III" => SaxonGradingScale::III,
+            "IV" => SaxonGradingScale::IV,
+            "V" => SaxonGradingScale::V,
+            "VI" => SaxonGradingScale::VI,
+            "VII_a" => SaxonGradingScale::VIIA,
+            "VII_b" => SaxonGradingScale::VIIB,
+            "VII_c" => SaxonGradingScale::VIIC,
+            "VIII_a" => SaxonGradingScale::VIIIA,
+            "VIII_b" => SaxonGradingScale::VIIIB,
+            "VIII_c" => SaxonGradingScale::VIIIC,
+            "IX_a" => SaxonGradingScale::IXA,
+            "IX_b" => SaxonGradingScale::IXB,
+            "IX_c" => SaxonGradingScale::IXC,
+            "X_a" => SaxonGradingScale::XA,
+            "X_b" => SaxonGradingScale::XB,
+            "X_c" => SaxonGradingScale::XC,
+            "XI_a" => SaxonGradingScale::XIA,
+            "XI_b" => SaxonGradingScale::XIB,
+            "XI_c" => SaxonGradingScale::XIC,
+            "XII_a" => SaxonGradingScale::XIIA,
+            "XII_b" => SaxonGradingScale::XIIB,
+            "XII_c" => SaxonGradingScale::XIIC,
+            &_ => SaxonGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for SaxonGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum VerminGradingScale {
+    #[doc = "VB"]
+    Vb,
+    #[doc = "V0"]
+    V0,
+    #[doc = "V1"]
+    V1,
+    #[doc = "V2"]
+    V2,
+    #[doc = "V3"]
+    V3,
+    #[doc = "V4"]
+    V4,
+    #[doc = "V5"]
+    V5,
+    #[doc = "V6"]
+    V6,
+    #[doc = "V7"]
+    V7,
+    #[doc = "V8"]
+    V8,
+    #[doc = "V9"]
+    V9,
+    #[doc = "V10"]
+    V10,
+    #[doc = "V11"]
+    V11,
+    #[doc = "V12"]
+    V12,
+    #[doc = "V13"]
+    V13,
+    #[doc = "V14"]
+    V14,
+    #[doc = "V15"]
+    V15,
+    #[doc = "V16"]
+    V16,
+    #[doc = "V17"]
+    V17,
+    UnknownVariant(u8),
+}
+impl VerminGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=18i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            VerminGradingScale::Vb => 0,
+            VerminGradingScale::V0 => 1,
+            VerminGradingScale::V1 => 2,
+            VerminGradingScale::V2 => 3,
+            VerminGradingScale::V3 => 4,
+            VerminGradingScale::V4 => 5,
+            VerminGradingScale::V5 => 6,
+            VerminGradingScale::V6 => 7,
+            VerminGradingScale::V7 => 8,
+            VerminGradingScale::V8 => 9,
+            VerminGradingScale::V9 => 10,
+            VerminGradingScale::V10 => 11,
+            VerminGradingScale::V11 => 12,
+            VerminGradingScale::V12 => 13,
+            VerminGradingScale::V13 => 14,
+            VerminGradingScale::V14 => 15,
+            VerminGradingScale::V15 => 16,
+            VerminGradingScale::V16 => 17,
+            VerminGradingScale::V17 => 18,
+            VerminGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for VerminGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            VerminGradingScale::Vb => write!(f, "vb"),
+            VerminGradingScale::V0 => write!(f, "v0"),
+            VerminGradingScale::V1 => write!(f, "v1"),
+            VerminGradingScale::V2 => write!(f, "v2"),
+            VerminGradingScale::V3 => write!(f, "v3"),
+            VerminGradingScale::V4 => write!(f, "v4"),
+            VerminGradingScale::V5 => write!(f, "v5"),
+            VerminGradingScale::V6 => write!(f, "v6"),
+            VerminGradingScale::V7 => write!(f, "v7"),
+            VerminGradingScale::V8 => write!(f, "v8"),
+            VerminGradingScale::V9 => write!(f, "v9"),
+            VerminGradingScale::V10 => write!(f, "v10"),
+            VerminGradingScale::V11 => write!(f, "v11"),
+            VerminGradingScale::V12 => write!(f, "v12"),
+            VerminGradingScale::V13 => write!(f, "v13"),
+            VerminGradingScale::V14 => write!(f, "v14"),
+            VerminGradingScale::V15 => write!(f, "v15"),
+            VerminGradingScale::V16 => write!(f, "v16"),
+            VerminGradingScale::V17 => write!(f, "v17"),
+            VerminGradingScale::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for VerminGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => VerminGradingScale::Vb,
+            1 => VerminGradingScale::V0,
+            2 => VerminGradingScale::V1,
+            3 => VerminGradingScale::V2,
+            4 => VerminGradingScale::V3,
+            5 => VerminGradingScale::V4,
+            6 => VerminGradingScale::V5,
+            7 => VerminGradingScale::V6,
+            8 => VerminGradingScale::V7,
+            9 => VerminGradingScale::V8,
+            10 => VerminGradingScale::V9,
+            11 => VerminGradingScale::V10,
+            12 => VerminGradingScale::V11,
+            13 => VerminGradingScale::V12,
+            14 => VerminGradingScale::V13,
+            15 => VerminGradingScale::V14,
+            16 => VerminGradingScale::V15,
+            17 => VerminGradingScale::V16,
+            18 => VerminGradingScale::V17,
+            _ => VerminGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for VerminGradingScale {
+    fn from(value: i64) -> Self {
+        VerminGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for VerminGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "vb" => VerminGradingScale::Vb,
+            "v0" => VerminGradingScale::V0,
+            "v1" => VerminGradingScale::V1,
+            "v2" => VerminGradingScale::V2,
+            "v3" => VerminGradingScale::V3,
+            "v4" => VerminGradingScale::V4,
+            "v5" => VerminGradingScale::V5,
+            "v6" => VerminGradingScale::V6,
+            "v7" => VerminGradingScale::V7,
+            "v8" => VerminGradingScale::V8,
+            "v9" => VerminGradingScale::V9,
+            "v10" => VerminGradingScale::V10,
+            "v11" => VerminGradingScale::V11,
+            "v12" => VerminGradingScale::V12,
+            "v13" => VerminGradingScale::V13,
+            "v14" => VerminGradingScale::V14,
+            "v15" => VerminGradingScale::V15,
+            "v16" => VerminGradingScale::V16,
+            "v17" => VerminGradingScale::V17,
+            &_ => VerminGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for VerminGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum FontGradingScale {
+    #[doc = "1"]
+    Name1,
+    #[doc = "2"]
+    Name2,
+    #[doc = "3"]
+    Name3,
+    #[doc = "4"]
+    Name4,
+    #[doc = "4+"]
+    Name4Plus,
+    #[doc = "5"]
+    Name5,
+    #[doc = "5+"]
+    Name5Plus,
+    #[doc = "6A"]
+    Name6a,
+    #[doc = "6A+"]
+    Name6aPlus,
+    #[doc = "6B"]
+    Name6b,
+    #[doc = "6B+"]
+    Name6bPlus,
+    #[doc = "6C"]
+    Name6c,
+    #[doc = "6C+"]
+    Name6cPlus,
+    #[doc = "7A"]
+    Name7a,
+    #[doc = "7A+"]
+    Name7aPlus,
+    #[doc = "7B"]
+    Name7b,
+    #[doc = "7B+"]
+    Name7bPlus,
+    #[doc = "7C"]
+    Name7c,
+    #[doc = "7C+"]
+    Name7cPlus,
+    #[doc = "8A"]
+    Name8a,
+    #[doc = "8A+"]
+    Name8aPlus,
+    #[doc = "8B"]
+    Name8b,
+    #[doc = "8B+"]
+    Name8bPlus,
+    #[doc = "8C"]
+    Name8c,
+    #[doc = "8C+"]
+    Name8cPlus,
+    #[doc = "9A"]
+    Name9a,
+    UnknownVariant(u8),
+}
+impl FontGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=25i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            FontGradingScale::Name1 => 0,
+            FontGradingScale::Name2 => 1,
+            FontGradingScale::Name3 => 2,
+            FontGradingScale::Name4 => 3,
+            FontGradingScale::Name4Plus => 4,
+            FontGradingScale::Name5 => 5,
+            FontGradingScale::Name5Plus => 6,
+            FontGradingScale::Name6a => 7,
+            FontGradingScale::Name6aPlus => 8,
+            FontGradingScale::Name6b => 9,
+            FontGradingScale::Name6bPlus => 10,
+            FontGradingScale::Name6c => 11,
+            FontGradingScale::Name6cPlus => 12,
+            FontGradingScale::Name7a => 13,
+            FontGradingScale::Name7aPlus => 14,
+            FontGradingScale::Name7b => 15,
+            FontGradingScale::Name7bPlus => 16,
+            FontGradingScale::Name7c => 17,
+            FontGradingScale::Name7cPlus => 18,
+            FontGradingScale::Name8a => 19,
+            FontGradingScale::Name8aPlus => 20,
+            FontGradingScale::Name8b => 21,
+            FontGradingScale::Name8bPlus => 22,
+            FontGradingScale::Name8c => 23,
+            FontGradingScale::Name8cPlus => 24,
+            FontGradingScale::Name9a => 25,
+            FontGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for FontGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            FontGradingScale::Name1 => write!(f, "1"),
+            FontGradingScale::Name2 => write!(f, "2"),
+            FontGradingScale::Name3 => write!(f, "3"),
+            FontGradingScale::Name4 => write!(f, "4"),
+            FontGradingScale::Name4Plus => write!(f, "4_plus"),
+            FontGradingScale::Name5 => write!(f, "5"),
+            FontGradingScale::Name5Plus => write!(f, "5_plus"),
+            FontGradingScale::Name6a => write!(f, "6a"),
+            FontGradingScale::Name6aPlus => write!(f, "6a_plus"),
+            FontGradingScale::Name6b => write!(f, "6b"),
+            FontGradingScale::Name6bPlus => write!(f, "6b_plus"),
+            FontGradingScale::Name6c => write!(f, "6c"),
+            FontGradingScale::Name6cPlus => write!(f, "6c_plus"),
+            FontGradingScale::Name7a => write!(f, "7a"),
+            FontGradingScale::Name7aPlus => write!(f, "7a_plus"),
+            FontGradingScale::Name7b => write!(f, "7b"),
+            FontGradingScale::Name7bPlus => write!(f, "7b_plus"),
+            FontGradingScale::Name7c => write!(f, "7c"),
+            FontGradingScale::Name7cPlus => write!(f, "7c_plus"),
+            FontGradingScale::Name8a => write!(f, "8a"),
+            FontGradingScale::Name8aPlus => write!(f, "8a_plus"),
+            FontGradingScale::Name8b => write!(f, "8b"),
+            FontGradingScale::Name8bPlus => write!(f, "8b_plus"),
+            FontGradingScale::Name8c => write!(f, "8c"),
+            FontGradingScale::Name8cPlus => write!(f, "8c_plus"),
+            FontGradingScale::Name9a => write!(f, "9a"),
+            FontGradingScale::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for FontGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => FontGradingScale::Name1,
+            1 => FontGradingScale::Name2,
+            2 => FontGradingScale::Name3,
+            3 => FontGradingScale::Name4,
+            4 => FontGradingScale::Name4Plus,
+            5 => FontGradingScale::Name5,
+            6 => FontGradingScale::Name5Plus,
+            7 => FontGradingScale::Name6a,
+            8 => FontGradingScale::Name6aPlus,
+            9 => FontGradingScale::Name6b,
+            10 => FontGradingScale::Name6bPlus,
+            11 => FontGradingScale::Name6c,
+            12 => FontGradingScale::Name6cPlus,
+            13 => FontGradingScale::Name7a,
+            14 => FontGradingScale::Name7aPlus,
+            15 => FontGradingScale::Name7b,
+            16 => FontGradingScale::Name7bPlus,
+            17 => FontGradingScale::Name7c,
+            18 => FontGradingScale::Name7cPlus,
+            19 => FontGradingScale::Name8a,
+            20 => FontGradingScale::Name8aPlus,
+            21 => FontGradingScale::Name8b,
+            22 => FontGradingScale::Name8bPlus,
+            23 => FontGradingScale::Name8c,
+            24 => FontGradingScale::Name8cPlus,
+            25 => FontGradingScale::Name9a,
+            _ => FontGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for FontGradingScale {
+    fn from(value: i64) -> Self {
+        FontGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for FontGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "1" => FontGradingScale::Name1,
+            "2" => FontGradingScale::Name2,
+            "3" => FontGradingScale::Name3,
+            "4" => FontGradingScale::Name4,
+            "4_plus" => FontGradingScale::Name4Plus,
+            "5" => FontGradingScale::Name5,
+            "5_plus" => FontGradingScale::Name5Plus,
+            "6a" => FontGradingScale::Name6a,
+            "6a_plus" => FontGradingScale::Name6aPlus,
+            "6b" => FontGradingScale::Name6b,
+            "6b_plus" => FontGradingScale::Name6bPlus,
+            "6c" => FontGradingScale::Name6c,
+            "6c_plus" => FontGradingScale::Name6cPlus,
+            "7a" => FontGradingScale::Name7a,
+            "7a_plus" => FontGradingScale::Name7aPlus,
+            "7b" => FontGradingScale::Name7b,
+            "7b_plus" => FontGradingScale::Name7bPlus,
+            "7c" => FontGradingScale::Name7c,
+            "7c_plus" => FontGradingScale::Name7cPlus,
+            "8a" => FontGradingScale::Name8a,
+            "8a_plus" => FontGradingScale::Name8aPlus,
+            "8b" => FontGradingScale::Name8b,
+            "8b_plus" => FontGradingScale::Name8bPlus,
+            "8c" => FontGradingScale::Name8c,
+            "8c_plus" => FontGradingScale::Name8cPlus,
+            "9a" => FontGradingScale::Name9a,
+            &_ => FontGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for FontGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum DankyuGradingScale {
+    #[doc = "7 kyuu"]
+    Name7Kyuu,
+    #[doc = "6 kyuu"]
+    Name6Kyuu,
+    #[doc = "5 kyuu"]
+    Name5Kyuu,
+    #[doc = "4 kyuu"]
+    Name4Kyuu,
+    #[doc = "3 kyuu"]
+    Name3Kyuu,
+    #[doc = "2 kyuu"]
+    Name2Kyuu,
+    #[doc = "1 kyuu"]
+    Name1Kyuu,
+    #[doc = "1 dan"]
+    Name1Dan,
+    #[doc = "2 dan"]
+    Name2Dan,
+    #[doc = "3 dan"]
+    Name3Dan,
+    #[doc = "4 dan"]
+    Name4Dan,
+    #[doc = "5 dan"]
+    Name5Dan,
+    UnknownVariant(u8),
+}
+impl DankyuGradingScale {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=11i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            DankyuGradingScale::Name7Kyuu => 0,
+            DankyuGradingScale::Name6Kyuu => 1,
+            DankyuGradingScale::Name5Kyuu => 2,
+            DankyuGradingScale::Name4Kyuu => 3,
+            DankyuGradingScale::Name3Kyuu => 4,
+            DankyuGradingScale::Name2Kyuu => 5,
+            DankyuGradingScale::Name1Kyuu => 6,
+            DankyuGradingScale::Name1Dan => 7,
+            DankyuGradingScale::Name2Dan => 8,
+            DankyuGradingScale::Name3Dan => 9,
+            DankyuGradingScale::Name4Dan => 10,
+            DankyuGradingScale::Name5Dan => 11,
+            DankyuGradingScale::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for DankyuGradingScale {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            DankyuGradingScale::Name7Kyuu => write!(f, "7_kyuu"),
+            DankyuGradingScale::Name6Kyuu => write!(f, "6_kyuu"),
+            DankyuGradingScale::Name5Kyuu => write!(f, "5_kyuu"),
+            DankyuGradingScale::Name4Kyuu => write!(f, "4_kyuu"),
+            DankyuGradingScale::Name3Kyuu => write!(f, "3_kyuu"),
+            DankyuGradingScale::Name2Kyuu => write!(f, "2_kyuu"),
+            DankyuGradingScale::Name1Kyuu => write!(f, "1_kyuu"),
+            DankyuGradingScale::Name1Dan => write!(f, "1_dan"),
+            DankyuGradingScale::Name2Dan => write!(f, "2_dan"),
+            DankyuGradingScale::Name3Dan => write!(f, "3_dan"),
+            DankyuGradingScale::Name4Dan => write!(f, "4_dan"),
+            DankyuGradingScale::Name5Dan => write!(f, "5_dan"),
+            DankyuGradingScale::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for DankyuGradingScale {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => DankyuGradingScale::Name7Kyuu,
+            1 => DankyuGradingScale::Name6Kyuu,
+            2 => DankyuGradingScale::Name5Kyuu,
+            3 => DankyuGradingScale::Name4Kyuu,
+            4 => DankyuGradingScale::Name3Kyuu,
+            5 => DankyuGradingScale::Name2Kyuu,
+            6 => DankyuGradingScale::Name1Kyuu,
+            7 => DankyuGradingScale::Name1Dan,
+            8 => DankyuGradingScale::Name2Dan,
+            9 => DankyuGradingScale::Name3Dan,
+            10 => DankyuGradingScale::Name4Dan,
+            11 => DankyuGradingScale::Name5Dan,
+            _ => DankyuGradingScale::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for DankyuGradingScale {
+    fn from(value: i64) -> Self {
+        DankyuGradingScale::from(value as u8)
+    }
+}
+impl convert::From<&str> for DankyuGradingScale {
+    fn from(value: &str) -> Self {
+        match value {
+            "7_kyuu" => DankyuGradingScale::Name7Kyuu,
+            "6_kyuu" => DankyuGradingScale::Name6Kyuu,
+            "5_kyuu" => DankyuGradingScale::Name5Kyuu,
+            "4_kyuu" => DankyuGradingScale::Name4Kyuu,
+            "3_kyuu" => DankyuGradingScale::Name3Kyuu,
+            "2_kyuu" => DankyuGradingScale::Name2Kyuu,
+            "1_kyuu" => DankyuGradingScale::Name1Kyuu,
+            "1_dan" => DankyuGradingScale::Name1Dan,
+            "2_dan" => DankyuGradingScale::Name2Dan,
+            "3_dan" => DankyuGradingScale::Name3Dan,
+            "4_dan" => DankyuGradingScale::Name4Dan,
+            "5_dan" => DankyuGradingScale::Name5Dan,
+            &_ => DankyuGradingScale::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for DankyuGradingScale {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[doc = "Use with indoor climbing activities only"]
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum SplitStatus {
+    Failure,
+    Success,
+    ClimbAttempted,
+    ClimbCompleted,
+    UnknownVariant(u8),
+}
+impl SplitStatus {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=3i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            SplitStatus::Failure => 0,
+            SplitStatus::Success => 1,
+            SplitStatus::ClimbAttempted => 2,
+            SplitStatus::ClimbCompleted => 3,
+            SplitStatus::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for SplitStatus {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            SplitStatus::Failure => write!(f, "failure"),
+            SplitStatus::Success => write!(f, "success"),
+            SplitStatus::ClimbAttempted => write!(f, "climb_attempted"),
+            SplitStatus::ClimbCompleted => write!(f, "climb_completed"),
+            SplitStatus::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for SplitStatus {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => SplitStatus::Failure,
+            1 => SplitStatus::Success,
+            2 => SplitStatus::ClimbAttempted,
+            3 => SplitStatus::ClimbCompleted,
+            _ => SplitStatus::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for SplitStatus {
+    fn from(value: i64) -> Self {
+        SplitStatus::from(value as u8)
+    }
+}
+impl convert::From<&str> for SplitStatus {
+    fn from(value: &str) -> Self {
+        match value {
+            "failure" => SplitStatus::Failure,
+            "success" => SplitStatus::Success,
+            "climb_attempted" => SplitStatus::ClimbAttempted,
+            "climb_completed" => SplitStatus::ClimbCompleted,
+            &_ => SplitStatus::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for SplitStatus {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
 pub enum TapSensitivity {
     High,
     Medium,
@@ -36712,6 +39979,328 @@ impl convert::From<&str> for RadarThreatLevelType {
     }
 }
 impl Serialize for RadarThreatLevelType {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum SleepDisruptionSeverity {
+    None,
+    Low,
+    Medium,
+    High,
+    UnknownVariant(u8),
+}
+impl SleepDisruptionSeverity {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=3i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            SleepDisruptionSeverity::None => 0,
+            SleepDisruptionSeverity::Low => 1,
+            SleepDisruptionSeverity::Medium => 2,
+            SleepDisruptionSeverity::High => 3,
+            SleepDisruptionSeverity::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for SleepDisruptionSeverity {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            SleepDisruptionSeverity::None => write!(f, "none"),
+            SleepDisruptionSeverity::Low => write!(f, "low"),
+            SleepDisruptionSeverity::Medium => write!(f, "medium"),
+            SleepDisruptionSeverity::High => write!(f, "high"),
+            SleepDisruptionSeverity::UnknownVariant(value) => {
+                write!(f, "unknown_variant_{}", value)
+            }
+        }
+    }
+}
+impl convert::From<u8> for SleepDisruptionSeverity {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => SleepDisruptionSeverity::None,
+            1 => SleepDisruptionSeverity::Low,
+            2 => SleepDisruptionSeverity::Medium,
+            3 => SleepDisruptionSeverity::High,
+            _ => SleepDisruptionSeverity::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for SleepDisruptionSeverity {
+    fn from(value: i64) -> Self {
+        SleepDisruptionSeverity::from(value as u8)
+    }
+}
+impl convert::From<&str> for SleepDisruptionSeverity {
+    fn from(value: &str) -> Self {
+        match value {
+            "none" => SleepDisruptionSeverity::None,
+            "low" => SleepDisruptionSeverity::Low,
+            "medium" => SleepDisruptionSeverity::Medium,
+            "high" => SleepDisruptionSeverity::High,
+            &_ => SleepDisruptionSeverity::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for SleepDisruptionSeverity {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum NapPeriodFeedback {
+    None,
+    MultipleNapsDuringDay,
+    JetlagIdealTimingIdealDuration,
+    JetlagIdealTimingLongDuration,
+    JetlagLateTimingIdealDuration,
+    JetlagLateTimingLongDuration,
+    IdealTimingIdealDurationLowNeed,
+    IdealTimingIdealDurationHighNeed,
+    IdealTimingLongDurationLowNeed,
+    IdealTimingLongDurationHighNeed,
+    LateTimingIdealDurationLowNeed,
+    LateTimingIdealDurationHighNeed,
+    LateTimingLongDurationLowNeed,
+    LateTimingLongDurationHighNeed,
+    IdealDurationLowNeed,
+    IdealDurationHighNeed,
+    LongDurationLowNeed,
+    LongDurationHighNeed,
+    UnknownVariant(u8),
+}
+impl NapPeriodFeedback {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=17i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            NapPeriodFeedback::None => 0,
+            NapPeriodFeedback::MultipleNapsDuringDay => 1,
+            NapPeriodFeedback::JetlagIdealTimingIdealDuration => 2,
+            NapPeriodFeedback::JetlagIdealTimingLongDuration => 3,
+            NapPeriodFeedback::JetlagLateTimingIdealDuration => 4,
+            NapPeriodFeedback::JetlagLateTimingLongDuration => 5,
+            NapPeriodFeedback::IdealTimingIdealDurationLowNeed => 6,
+            NapPeriodFeedback::IdealTimingIdealDurationHighNeed => 7,
+            NapPeriodFeedback::IdealTimingLongDurationLowNeed => 8,
+            NapPeriodFeedback::IdealTimingLongDurationHighNeed => 9,
+            NapPeriodFeedback::LateTimingIdealDurationLowNeed => 10,
+            NapPeriodFeedback::LateTimingIdealDurationHighNeed => 11,
+            NapPeriodFeedback::LateTimingLongDurationLowNeed => 12,
+            NapPeriodFeedback::LateTimingLongDurationHighNeed => 13,
+            NapPeriodFeedback::IdealDurationLowNeed => 14,
+            NapPeriodFeedback::IdealDurationHighNeed => 15,
+            NapPeriodFeedback::LongDurationLowNeed => 16,
+            NapPeriodFeedback::LongDurationHighNeed => 17,
+            NapPeriodFeedback::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for NapPeriodFeedback {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            NapPeriodFeedback::None => write!(f, "none"),
+            NapPeriodFeedback::MultipleNapsDuringDay => write!(f, "multiple_naps_during_day"),
+            NapPeriodFeedback::JetlagIdealTimingIdealDuration => {
+                write!(f, "jetlag_ideal_timing_ideal_duration")
+            }
+            NapPeriodFeedback::JetlagIdealTimingLongDuration => {
+                write!(f, "jetlag_ideal_timing_long_duration")
+            }
+            NapPeriodFeedback::JetlagLateTimingIdealDuration => {
+                write!(f, "jetlag_late_timing_ideal_duration")
+            }
+            NapPeriodFeedback::JetlagLateTimingLongDuration => {
+                write!(f, "jetlag_late_timing_long_duration")
+            }
+            NapPeriodFeedback::IdealTimingIdealDurationLowNeed => {
+                write!(f, "ideal_timing_ideal_duration_low_need")
+            }
+            NapPeriodFeedback::IdealTimingIdealDurationHighNeed => {
+                write!(f, "ideal_timing_ideal_duration_high_need")
+            }
+            NapPeriodFeedback::IdealTimingLongDurationLowNeed => {
+                write!(f, "ideal_timing_long_duration_low_need")
+            }
+            NapPeriodFeedback::IdealTimingLongDurationHighNeed => {
+                write!(f, "ideal_timing_long_duration_high_need")
+            }
+            NapPeriodFeedback::LateTimingIdealDurationLowNeed => {
+                write!(f, "late_timing_ideal_duration_low_need")
+            }
+            NapPeriodFeedback::LateTimingIdealDurationHighNeed => {
+                write!(f, "late_timing_ideal_duration_high_need")
+            }
+            NapPeriodFeedback::LateTimingLongDurationLowNeed => {
+                write!(f, "late_timing_long_duration_low_need")
+            }
+            NapPeriodFeedback::LateTimingLongDurationHighNeed => {
+                write!(f, "late_timing_long_duration_high_need")
+            }
+            NapPeriodFeedback::IdealDurationLowNeed => write!(f, "ideal_duration_low_need"),
+            NapPeriodFeedback::IdealDurationHighNeed => write!(f, "ideal_duration_high_need"),
+            NapPeriodFeedback::LongDurationLowNeed => write!(f, "long_duration_low_need"),
+            NapPeriodFeedback::LongDurationHighNeed => write!(f, "long_duration_high_need"),
+            NapPeriodFeedback::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for NapPeriodFeedback {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => NapPeriodFeedback::None,
+            1 => NapPeriodFeedback::MultipleNapsDuringDay,
+            2 => NapPeriodFeedback::JetlagIdealTimingIdealDuration,
+            3 => NapPeriodFeedback::JetlagIdealTimingLongDuration,
+            4 => NapPeriodFeedback::JetlagLateTimingIdealDuration,
+            5 => NapPeriodFeedback::JetlagLateTimingLongDuration,
+            6 => NapPeriodFeedback::IdealTimingIdealDurationLowNeed,
+            7 => NapPeriodFeedback::IdealTimingIdealDurationHighNeed,
+            8 => NapPeriodFeedback::IdealTimingLongDurationLowNeed,
+            9 => NapPeriodFeedback::IdealTimingLongDurationHighNeed,
+            10 => NapPeriodFeedback::LateTimingIdealDurationLowNeed,
+            11 => NapPeriodFeedback::LateTimingIdealDurationHighNeed,
+            12 => NapPeriodFeedback::LateTimingLongDurationLowNeed,
+            13 => NapPeriodFeedback::LateTimingLongDurationHighNeed,
+            14 => NapPeriodFeedback::IdealDurationLowNeed,
+            15 => NapPeriodFeedback::IdealDurationHighNeed,
+            16 => NapPeriodFeedback::LongDurationLowNeed,
+            17 => NapPeriodFeedback::LongDurationHighNeed,
+            _ => NapPeriodFeedback::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for NapPeriodFeedback {
+    fn from(value: i64) -> Self {
+        NapPeriodFeedback::from(value as u8)
+    }
+}
+impl convert::From<&str> for NapPeriodFeedback {
+    fn from(value: &str) -> Self {
+        match value {
+            "none" => NapPeriodFeedback::None,
+            "multiple_naps_during_day" => NapPeriodFeedback::MultipleNapsDuringDay,
+            "jetlag_ideal_timing_ideal_duration" => {
+                NapPeriodFeedback::JetlagIdealTimingIdealDuration
+            }
+            "jetlag_ideal_timing_long_duration" => NapPeriodFeedback::JetlagIdealTimingLongDuration,
+            "jetlag_late_timing_ideal_duration" => NapPeriodFeedback::JetlagLateTimingIdealDuration,
+            "jetlag_late_timing_long_duration" => NapPeriodFeedback::JetlagLateTimingLongDuration,
+            "ideal_timing_ideal_duration_low_need" => {
+                NapPeriodFeedback::IdealTimingIdealDurationLowNeed
+            }
+            "ideal_timing_ideal_duration_high_need" => {
+                NapPeriodFeedback::IdealTimingIdealDurationHighNeed
+            }
+            "ideal_timing_long_duration_low_need" => {
+                NapPeriodFeedback::IdealTimingLongDurationLowNeed
+            }
+            "ideal_timing_long_duration_high_need" => {
+                NapPeriodFeedback::IdealTimingLongDurationHighNeed
+            }
+            "late_timing_ideal_duration_low_need" => {
+                NapPeriodFeedback::LateTimingIdealDurationLowNeed
+            }
+            "late_timing_ideal_duration_high_need" => {
+                NapPeriodFeedback::LateTimingIdealDurationHighNeed
+            }
+            "late_timing_long_duration_low_need" => {
+                NapPeriodFeedback::LateTimingLongDurationLowNeed
+            }
+            "late_timing_long_duration_high_need" => {
+                NapPeriodFeedback::LateTimingLongDurationHighNeed
+            }
+            "ideal_duration_low_need" => NapPeriodFeedback::IdealDurationLowNeed,
+            "ideal_duration_high_need" => NapPeriodFeedback::IdealDurationHighNeed,
+            "long_duration_low_need" => NapPeriodFeedback::LongDurationLowNeed,
+            "long_duration_high_need" => NapPeriodFeedback::LongDurationHighNeed,
+            &_ => NapPeriodFeedback::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for NapPeriodFeedback {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum NapSource {
+    Automatic,
+    ManualDevice,
+    ManualGc,
+    UnknownVariant(u8),
+}
+impl NapSource {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=2i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            NapSource::Automatic => 0,
+            NapSource::ManualDevice => 1,
+            NapSource::ManualGc => 2,
+            NapSource::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for NapSource {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            NapSource::Automatic => write!(f, "automatic"),
+            NapSource::ManualDevice => write!(f, "manual_device"),
+            NapSource::ManualGc => write!(f, "manual_gc"),
+            NapSource::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for NapSource {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => NapSource::Automatic,
+            1 => NapSource::ManualDevice,
+            2 => NapSource::ManualGc,
+            _ => NapSource::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for NapSource {
+    fn from(value: i64) -> Self {
+        NapSource::from(value as u8)
+    }
+}
+impl convert::From<&str> for NapSource {
+    fn from(value: &str) -> Self {
+        match value {
+            "automatic" => NapSource::Automatic,
+            "manual_device" => NapSource::ManualDevice,
+            "manual_gc" => NapSource::ManualGc,
+            &_ => NapSource::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for NapSource {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
@@ -36980,6 +40569,178 @@ impl convert::From<&str> for NoFlyTimeMode {
     }
 }
 impl Serialize for NoFlyTimeMode {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum DiveSectionType {
+    Ascent,
+    Descent,
+    Hang,
+    UnknownVariant(u8),
+}
+impl DiveSectionType {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=2i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            DiveSectionType::Ascent => 0,
+            DiveSectionType::Descent => 1,
+            DiveSectionType::Hang => 2,
+            DiveSectionType::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for DiveSectionType {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            DiveSectionType::Ascent => write!(f, "ascent"),
+            DiveSectionType::Descent => write!(f, "descent"),
+            DiveSectionType::Hang => write!(f, "hang"),
+            DiveSectionType::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for DiveSectionType {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => DiveSectionType::Ascent,
+            1 => DiveSectionType::Descent,
+            2 => DiveSectionType::Hang,
+            _ => DiveSectionType::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for DiveSectionType {
+    fn from(value: i64) -> Self {
+        DiveSectionType::from(value as u8)
+    }
+}
+impl convert::From<&str> for DiveSectionType {
+    fn from(value: &str) -> Self {
+        match value {
+            "ascent" => DiveSectionType::Ascent,
+            "descent" => DiveSectionType::Descent,
+            "hang" => DiveSectionType::Hang,
+            &_ => DiveSectionType::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for DiveSectionType {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Eq, Ord, Hash)]
+pub enum ApneaDiscipline {
+    ConstantWeightWithFins,
+    ConstantWeightWithBifins,
+    ConstantWeightWithoutFins,
+    DynamicWithFins,
+    DynamicWithBifins,
+    DynamicWithoutFins,
+    FreeImmersion,
+    NoLimit,
+    SpeedEnduranceApnea,
+    StaticApnea,
+    VariableWeight,
+    UnknownVariant(u8),
+}
+impl ApneaDiscipline {
+    pub fn is_named_variant(value: i64) -> bool {
+        matches!(value, 0i64..=10i64)
+    }
+    pub fn as_u8(self) -> u8 {
+        match self {
+            ApneaDiscipline::ConstantWeightWithFins => 0,
+            ApneaDiscipline::ConstantWeightWithBifins => 1,
+            ApneaDiscipline::ConstantWeightWithoutFins => 2,
+            ApneaDiscipline::DynamicWithFins => 3,
+            ApneaDiscipline::DynamicWithBifins => 4,
+            ApneaDiscipline::DynamicWithoutFins => 5,
+            ApneaDiscipline::FreeImmersion => 6,
+            ApneaDiscipline::NoLimit => 7,
+            ApneaDiscipline::SpeedEnduranceApnea => 8,
+            ApneaDiscipline::StaticApnea => 9,
+            ApneaDiscipline::VariableWeight => 10,
+            ApneaDiscipline::UnknownVariant(value) => value,
+        }
+    }
+    pub fn as_i64(self) -> i64 {
+        self.as_u8() as i64
+    }
+}
+impl fmt::Display for ApneaDiscipline {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self {
+            ApneaDiscipline::ConstantWeightWithFins => write!(f, "constant_weight_with_fins"),
+            ApneaDiscipline::ConstantWeightWithBifins => write!(f, "constant_weight_with_bifins"),
+            ApneaDiscipline::ConstantWeightWithoutFins => write!(f, "constant_weight_without_fins"),
+            ApneaDiscipline::DynamicWithFins => write!(f, "dynamic_with_fins"),
+            ApneaDiscipline::DynamicWithBifins => write!(f, "dynamic_with_bifins"),
+            ApneaDiscipline::DynamicWithoutFins => write!(f, "dynamic_without_fins"),
+            ApneaDiscipline::FreeImmersion => write!(f, "free_immersion"),
+            ApneaDiscipline::NoLimit => write!(f, "no_limit"),
+            ApneaDiscipline::SpeedEnduranceApnea => write!(f, "speed_endurance_apnea"),
+            ApneaDiscipline::StaticApnea => write!(f, "static_apnea"),
+            ApneaDiscipline::VariableWeight => write!(f, "variable_weight"),
+            ApneaDiscipline::UnknownVariant(value) => write!(f, "unknown_variant_{}", value),
+        }
+    }
+}
+impl convert::From<u8> for ApneaDiscipline {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => ApneaDiscipline::ConstantWeightWithFins,
+            1 => ApneaDiscipline::ConstantWeightWithBifins,
+            2 => ApneaDiscipline::ConstantWeightWithoutFins,
+            3 => ApneaDiscipline::DynamicWithFins,
+            4 => ApneaDiscipline::DynamicWithBifins,
+            5 => ApneaDiscipline::DynamicWithoutFins,
+            6 => ApneaDiscipline::FreeImmersion,
+            7 => ApneaDiscipline::NoLimit,
+            8 => ApneaDiscipline::SpeedEnduranceApnea,
+            9 => ApneaDiscipline::StaticApnea,
+            10 => ApneaDiscipline::VariableWeight,
+            _ => ApneaDiscipline::UnknownVariant(value),
+        }
+    }
+}
+impl convert::From<i64> for ApneaDiscipline {
+    fn from(value: i64) -> Self {
+        ApneaDiscipline::from(value as u8)
+    }
+}
+impl convert::From<&str> for ApneaDiscipline {
+    fn from(value: &str) -> Self {
+        match value {
+            "constant_weight_with_fins" => ApneaDiscipline::ConstantWeightWithFins,
+            "constant_weight_with_bifins" => ApneaDiscipline::ConstantWeightWithBifins,
+            "constant_weight_without_fins" => ApneaDiscipline::ConstantWeightWithoutFins,
+            "dynamic_with_fins" => ApneaDiscipline::DynamicWithFins,
+            "dynamic_with_bifins" => ApneaDiscipline::DynamicWithBifins,
+            "dynamic_without_fins" => ApneaDiscipline::DynamicWithoutFins,
+            "free_immersion" => ApneaDiscipline::FreeImmersion,
+            "no_limit" => ApneaDiscipline::NoLimit,
+            "speed_endurance_apnea" => ApneaDiscipline::SpeedEnduranceApnea,
+            "static_apnea" => ApneaDiscipline::StaticApnea,
+            "variable_weight" => ApneaDiscipline::VariableWeight,
+            &_ => ApneaDiscipline::UnknownVariant(0),
+        }
+    }
+}
+impl Serialize for ApneaDiscipline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,

@@ -430,17 +430,25 @@ impl TryFrom<&Vec<FitDataField>> for DeveloperFieldDescription {
                 "field_definition_number must be u8".to_string(),
             ));
         };
-        let fit_base_type_id = if let Value::String(fit_base_type_id) = name_to_value
-            .get("fit_base_type_id")
-            .ok_or(ErrorKind::ValueError(
-                "fit_base_type_id is mandatory".to_string(),
-            ))? {
+
+        let fit_base_type_id = match name_to_value.get("fit_base_type_id") {
             // Since the decoder turns enums to string, we need to undo it to get FitBaseType back
-            FitBaseType::from(fit_base_type_id as &str)
-        } else {
-            return Err(ErrorKind::ValueError(
-                "fit_base_type_id must be string".to_string(),
-            ));
+            Some(Value::String(s)) => FitBaseType::from(s.as_str()),
+
+            // With DecodeOption::ReturnNumericEnumValues it'll already be an int
+            Some(Value::SInt64(i)) => FitBaseType::from(*i),
+
+            Some(_) => {
+                return Err(ErrorKind::ValueError(
+                    "fit_base_type_id must be string".to_string(),
+                ));
+            }
+
+            None => {
+                return Err(ErrorKind::ValueError(
+                    "fit_base_type_id is mandatory".to_string(),
+                ));
+            }
         };
         let field_name = if let Value::String(field_name) = name_to_value
             .get("field_name")
@@ -510,6 +518,51 @@ mod tests {
         assert_eq!(fit_data[3].fields()[4].name(), "doughnuts_earned");
         assert_eq!(fit_data[3].fields()[4].value(), &Value::SInt8(1));
         assert_eq!(fit_data[3].fields()[4].units(), "doughnuts");
+    }
+
+    #[test]
+    fn parse_developer_data_with_a_late_field_description() {
+        // Same file as `parse_developer_data`, with the field_description moved
+        // behind the record messages that refer to it. The spec asks for the
+        // description first, but recorders exist that emit the definition ahead
+        // of it — Hammerhead's Karoo writes the record definition before the
+        // tail of its field_description block. Such a file is otherwise well
+        // formed, CRCs included, and used to fail to parse outright.
+        let data = include_bytes!("../tests/fixtures/DeveloperDataLateDescription.fit").to_vec();
+        let fit_data = from_bytes(&data).unwrap();
+        assert_eq!(fit_data.len(), 6);
+
+        // The field is kept under a placeholder name carrying its raw bytes,
+        // mirroring how an unrecognised native field is surfaced.
+        let record = &fit_data[2];
+        assert_eq!(record.fields().len(), 5);
+        let dev = record.fields().last().unwrap();
+        assert_eq!(dev.name(), "unknown_dev_field_0_0");
+        assert_eq!(dev.value(), &Value::Byte(1));
+        assert_eq!(dev.units(), "");
+
+        // Every native field of that record is unaffected.
+        let native: Vec<_> = record.fields()[..4].iter().map(|f| f.name()).collect();
+        assert_eq!(
+            native,
+            vec!["heart_rate", "cadence", "distance", "enhanced_speed"]
+        );
+    }
+
+    #[test]
+    fn drop_unknown_fields_also_drops_undescribed_developer_fields() {
+        let data = include_bytes!("../tests/fixtures/DeveloperDataLateDescription.fit").to_vec();
+        let mut options = HashSet::new();
+        options.insert(de::DecodeOption::DropUnknownFields);
+        let fit_data = de::from_bytes_with_options(&data, &options).unwrap();
+
+        assert_eq!(fit_data[2].fields().len(), 4);
+        assert!(
+            fit_data[2]
+                .fields()
+                .iter()
+                .all(|f| !f.name().starts_with("unknown_dev_field"))
+        );
     }
 
     #[test]
@@ -678,5 +731,28 @@ mod tests {
         options.insert(de::DecodeOption::SkipDataCrcValidation);
         let fit_data = de::from_bytes_with_options(&data, &options).unwrap();
         assert_eq!(fit_data.len(), 355);
+    }
+
+    #[test]
+    fn parse_developer_data_with_numeric_enums() {
+        let data = include_bytes!("../tests/fixtures/DeveloperData.fit");
+        let options = [de::DecodeOption::ReturnNumericEnumValues].into();
+
+        let records = de::from_bytes_with_options(data, &options).expect("parse DeveloperData.fit");
+
+        let dev_field_values: Vec<_> = records
+            .into_iter()
+            .filter_map(|rec| {
+                rec.fields()
+                    .into_iter()
+                    .find(|field| field.name == "doughnuts_earned")
+                    .map(|field| field.value.clone())
+            })
+            .collect();
+
+        assert_eq!(
+            vec![Value::SInt8(1), Value::SInt8(2), Value::SInt8(3)],
+            dev_field_values
+        );
     }
 }

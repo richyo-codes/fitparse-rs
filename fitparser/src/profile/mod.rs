@@ -8,7 +8,7 @@ use std::collections::{HashMap, HashSet};
 use std::convert::TryInto;
 
 pub mod field_types;
-pub use field_types::{get_field_variant_as_string, FieldDataType, MesgNum};
+pub use field_types::{FieldDataType, MesgNum, get_field_variant_as_string};
 
 pub mod decode;
 pub use decode::VERSION;
@@ -232,6 +232,26 @@ pub fn unknown_field(field_def_num: u8, value: Value) -> FitDataField {
         format!("unknown_field_{}", field_def_num),
         field_def_num,
         None,
+        value,
+        String::new(),
+    )
+}
+
+/// Create an "unknown" developer field as a placeholder when no field_description
+/// message has been seen for it. The value is the field's raw bytes, since without
+/// a description its base type, scale, offset and units are all unknown.
+pub fn unknown_developer_field(
+    developer_data_index: u8,
+    field_def_num: u8,
+    value: Value,
+) -> FitDataField {
+    FitDataField::new(
+        format!(
+            "unknown_dev_field_{}_{}",
+            developer_data_index, field_def_num
+        ),
+        field_def_num,
+        Some(developer_data_index),
         value,
         String::new(),
     )
